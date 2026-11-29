@@ -91,6 +91,7 @@
   "<p class=\"hurry-stock\"> Selling fast: only 7 left."
  ],
  "fee_mentions": [],
+ "stock_left": 7,
  "vat_ids": [],
  "legal_mentions": [],
  "copyright_lines": [

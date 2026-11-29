@@ -3,7 +3,15 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
-## 0.14.0 (unreleased)
+## 0.14.0
+
+Free checks for shoppers: no pass, no sign-in, no account. Needs unfret.net on backend 0.16.0 (`minBackendVersion`);
+the release workflow refuses to submit to a store while production is older.
+
+- **`page_facts.stock_left`** (backend: "stock claims across visits"): the count the page's first "only N left"
+  claim names (English, German, Dutch, French), read as the backend reads it, so its scarcity check gets the same
+  count from the extension's facts as from the page. The parity expectations are regenerated with the backend's
+  extractors.
 
 - **Store screenshots for free checks** (`make screenshots`, `store/SUBMIT.md`): the risk level at 4 (the test
   shop), 3 and 2, and 0; the "Wrong result?" form; the popup before a check and while free deep checks are paused.
@@ -22,7 +30,7 @@ backend's changelog, which lists each one published at `/extension`.)
 - **Store texts for free checks** (`store/`): the listing, the privacy-practices answers, the reviewer notes, AMO's
   summary and notes and Edge's say free for shoppers, no account or pass, one risk level, and what a "Wrong result?"
   report keeps (the page, never who sent it). No test key for reviewers; AMO's "requires payment" is unticked. The
-  screenshots still show the four answers and a pass: to be captured again. `minBackendVersion` is 0.16.0 (the
+  screenshots are new for this release (above). `minBackendVersion` is 0.16.0 (the
   backend release with free checks for shoppers).
 - **"Wrong result?" is one flow** (backend: 'one "Wrong result?" flow'). Under a result with a `label_token`: pick
   the level you think is right (ours marked), mark shown findings as wrong, open "Something missing?" for findings it

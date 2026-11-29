@@ -190,6 +190,8 @@ export interface PageFacts {
   checkboxes: Checkbox[];
   timers: string[];
   fee_mentions: string[];
+  /** The count the page's first "only N left" stock claim names (1-999), or null. */
+  stock_left: number | null;
   vat_ids: string[];
   legal_mentions: string[];
   copyright_lines: string[];
@@ -244,6 +246,7 @@ export function emptyFacts(url = ""): PageFacts {
     checkboxes: [],
     timers: [],
     fee_mentions: [],
+    stock_left: null,
     vat_ids: [],
     legal_mentions: [],
     copyright_lines: [],

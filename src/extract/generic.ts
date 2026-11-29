@@ -37,6 +37,9 @@ const TIMER_SCRIPT_RE =
   /countdown|setInterval\s*\(.{0,200}?(?:hours|minutes|seconds)|evergreen[\s_-]?(?:timer|countdown|clock)|deadline\s*=/isu;
 const FEE_RE =
   /(?:service fee|handling fee|processing fee|booking fee|convenience fee|admin(?:istration)? fee|shipping (?:is )?calculated at checkout|taxes and shipping calculated|plus shipping|excl\.? shipping|verzendkosten|servicekosten|administratiekosten|bearbeitungsgebühr|servicegebühr|zzgl\.? versand|frais de (?:service|dossier|traitement)|gastos de (?:gestión|envío)|spese di (?:gestione|spedizione))/giu;
+// "Only 3 left in stock" and its German, Dutch and French forms (the backend's facts.extract._STOCK_LEFT_RE).
+const STOCK_LEFT_RE =
+  /\b(?:only|just)\s+(\d{1,3})\s+(?:items?\s+|pieces?\s+|units?\s+|pcs\.?\s+)?(?:left|remaining|in stock)\b|\b(\d{1,3})\s+(?:items?\s+|pieces?\s+|units?\s+)?(?:left|remaining) in stock\b|\bnur noch\s+(\d{1,3})\s+(?:stück\s+)?(?:auf lager|verfügbar|vorrätig|übrig)|\bnog (?:maar|slechts)\s+(\d{1,3})\s+(?:stuks?\s+)?(?:op voorraad|beschikbaar|over)\b|\bplus que\s+(\d{1,3})\s+(?:articles?\s+|pièces?\s+)?(?:en stock|disponibles?|restants?)/giu;
 // EU VAT numbers per country (VIES formats), matched against a candidate with its separators removed.
 const VAT_RE =
   /^(?:ATU\d{8}|BE0?\d{9}|BG\d{9,10}|CY\d{8}[A-Z]|CZ\d{8,10}|DE\d{9}|DK\d{8}|EE\d{9}|EL\d{9}|ES[A-Z0-9]\d{7}[A-Z0-9]|FI\d{8}|FR[A-HJ-NP-Z0-9]{2}\d{9}|HR\d{11}|HU\d{8}|IE\d[A-Z0-9+*]\d{5}[A-Z]{1,2}|IT\d{11}|LT\d{9,12}|LU\d{8}|LV\d{11}|MT\d{8}|NL\d{9}B\d{2}|PL\d{10}|PT\d{9}|RO\d{2,10}|SE\d{12}|SI\d{8}|SK\d{10}|XI\d{9})$/u;
@@ -333,9 +336,19 @@ function snippets(re: RegExp, value: string, before: number, after: number): str
   });
 }
 
+/** The count the page's first low-stock claim names ("Only 3 left" → 3): 1-999, or null (none, or one of 0). */
+export function stockLeft(text: string): number | null {
+  for (const m of text.matchAll(STOCK_LEFT_RE)) {
+    const count = Number(m.slice(1).find((g) => g));
+    if (count >= 1) return count;
+  }
+  return null;
+}
+
 function textSignals(doc: Document, facts: PageFacts): void {
   const all = text(doc.documentElement);
   facts.fee_mentions = dedupe(snippets(FEE_RE, all, 80, 80)).slice(0, MAX_SNIPPETS);
+  facts.stock_left = stockLeft(all);
   facts.vat_ids = dedupe(vatIds(all)).slice(0, 10);
   facts.legal_mentions = dedupe(snippets(LEGAL_RE, all, 60, 100)).slice(0, MAX_SNIPPETS);
   // Not cut at the first full stop like the legal snippets: "Co. LLC" and "L.L.C." have them inside the name.
