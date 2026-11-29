@@ -57,6 +57,7 @@
   "asin": "B0TESTUS01"
  },
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [],

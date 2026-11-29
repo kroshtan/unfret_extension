@@ -72,5 +72,10 @@
   "shopify-judgeme-reviews": "https://lumora.example/products/glow-desk-lamp",
   "generic-jsonld-strikethrough": "https://bergzeit-outdoor.example/rucksack-30",
   "generic-microdata-rating": "https://maison-the.example/theiere-fonte",
-  "ebay-was-price": "https://www.ebay.com/itm/100000000001"
+  "ebay-was-price": "https://www.ebay.com/itm/100000000001",
+  "payment-bank-only": "https://babyshop.example/products/baby-jacket",
+  "payment-hidden-text": "https://babyshop.example/products/baby-jacket",
+  "payment-free-text": "https://babyshop.example/products/baby-jacket",
+  "payment-icons": "https://babyshop.example/products/baby-jacket",
+  "payment-structured": "https://babyshop.example/products/baby-jacket"
 }

@@ -56,6 +56,7 @@
  "image_urls": [],
  "product_ids": {},
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [

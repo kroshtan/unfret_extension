@@ -61,6 +61,7 @@
   "credit_card",
   "klarna"
  ],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+49301234567",

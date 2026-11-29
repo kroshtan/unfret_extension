@@ -59,6 +59,7 @@
  ],
  "product_ids": {},
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+31302345678",

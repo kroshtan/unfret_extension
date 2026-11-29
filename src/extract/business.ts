@@ -67,6 +67,21 @@ export const BUSINESS_WORDS = [
 ];
 const BUSINESS_ITEMTYPES = ["organization", "localbusiness", "postaladdress"];
 const SKIP_TAGS = new Set(["script", "style", "template"]);
+// Inline styles that hide an element from the shopper (the hidden-text check in generic.ts reads the same).
+export const HIDDEN_STYLE_RE =
+  /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|opacity\s*:\s*0(?![.\d])|(?:left|top|text-indent)\s*:\s*-\d{3,}px/iu;
+// The marks of an area that lists the payment methods a shop takes: the footer's or the product page's payment icons
+// ("payment-icons", "list-payment"), a "we accept" block. Checkout areas are the visitor's and never read.
+export const PAYMENT_WORDS = [
+  "payment",
+  "betaal",
+  "zahlung",
+  "zahlart",
+  "paiement",
+  "pago",
+  "accepted-cards",
+  "card-icons",
+];
 
 /** Whether an element may hold the visitor's own details (its whole subtree is skipped). */
 export function isPrivate(el: Element): boolean {
@@ -90,6 +105,21 @@ export function isBusiness(el: Element): boolean {
   );
 }
 
+/** Whether an element is hidden from the shopper by its own markup (the `hidden` attribute or an inline style). */
+export function isHidden(el: Element): boolean {
+  const style = attr(el, "style");
+  return el.hasAttribute("hidden") || (style !== "" && HIDDEN_STYLE_RE.test(style));
+}
+
+/** Whether an element is an area that lists the payment methods the shop takes (`PAYMENT_WORDS`). */
+export function isPaymentArea(el: Element): boolean {
+  const marks = ["id", "class", "data-testid", "aria-label"]
+    .map((a) => attr(el, a))
+    .join(" ")
+    .toLowerCase();
+  return PAYMENT_WORDS.some((word) => marks.includes(word));
+}
+
 /** Whether an element is an address (`<address>`, or "address" in its id or class): kept only in a business area. */
 export function isAddressMarked(el: Element): boolean {
   return (
@@ -106,30 +136,46 @@ interface Scan {
   public: string[];
   business: string[];
   links: [string, string][];
-  alts: string[];
   addresses: string[];
+  /** Public text and image alts the shopper can see (outside elements hidden by their own markup). */
+  visible: string[];
+  /** What visible payment-methods areas show: their text, and their icons' names (alt, aria-label, title). */
+  payment: string[];
 }
 
 function scanPage(doc: Document): Scan {
-  // Document order, skipping private subtrees, as the backend walks the soup.
-  const scan: Scan = { public: [], business: [], links: [], alts: [], addresses: [] };
-  const stack: [Node, boolean][] = Array.from(doc.childNodes)
+  // Document order, skipping private subtrees, as the backend walks the soup. Also what the shopper can see (outside
+  // elements hidden by their own markup, as the backend reads it: not computed styles, so both read a page the same),
+  // and what visible payment-methods areas show.
+  const scan: Scan = { public: [], business: [], links: [], addresses: [], visible: [], payment: [] };
+  type Item = [Node, boolean, boolean, boolean]; // node, in a business area, hidden, in a payment-methods area
+  const stack: Item[] = Array.from(doc.childNodes)
     .reverse()
-    .map((n): [Node, boolean] => [n, false]);
+    .map((n): Item => [n, false, false, false]);
   for (let item = stack.pop(); item; item = stack.pop()) {
     const [node, business] = item;
+    let [, , hidden, payment] = item;
     if (node.nodeType === 1) {
       const el = node as Element;
       const inside = business || isBusiness(el);
       if (SKIP_TAGS.has(tagName(el)) || isExcluded(el, inside)) continue;
+      hidden = hidden || isHidden(el);
+      payment = !hidden && (payment || isPaymentArea(el));
       collect(el, inside, scan);
-      for (const child of Array.from(el.childNodes).reverse()) stack.push([child, inside]);
+      if (!hidden && tagName(el) === "img" && el.hasAttribute("alt")) scan.visible.push(attr(el, "alt"));
+      if (payment) {
+        for (const a of ["alt", "aria-label", "title"])
+          if (el.hasAttribute(a)) scan.payment.push(attr(el, a));
+      }
+      for (const child of Array.from(el.childNodes).reverse()) stack.push([child, inside, hidden, payment]);
     } else if (node.nodeType === 3) {
       const data = (node as Text).data;
       // In a browser with scripting on, <noscript> holds its markup as raw text; that is not page text.
       if (node.parentElement?.tagName === "NOSCRIPT" && data.includes("<")) continue;
       scan.public.push(data);
       if (business) scan.business.push(data);
+      if (!hidden) scan.visible.push(data);
+      if (payment) scan.payment.push(data);
     }
   }
   return scan;
@@ -143,7 +189,6 @@ export function publicText(doc: Document): string {
 function collect(el: Element, inside: boolean, scan: Scan): void {
   const name = tagName(el);
   if (name === "a" && el.hasAttribute("href")) scan.links.push([attr(el, "href"), text(el)]);
-  else if (name === "img" && el.hasAttribute("alt")) scan.alts.push(attr(el, "alt"));
   const isAddress = name === "address" || attr(el, "itemprop") === "address";
   if (inside && isAddress && !el.querySelector("form,input,textarea,select")) scan.addresses.push(text(el));
 }
@@ -354,8 +399,9 @@ export function extractBusiness(doc: Document, url: string, facts: PageFacts): v
   const host = hostOf(url);
 
   facts.product_ids = productIds(facts, url);
-  const paymentText = `${publicText} ${scan.alts.join(" ")}`;
-  facts.payment_methods = PAYMENT_METHODS.filter(([, re]) => re.test(paymentText)).map(([name]) => name);
+  // Mentions in what the shopper can see; offered only where the page lists how to pay, or its structured data says.
+  facts.payment_methods = paymentMethods(squash(scan.visible.join(" ")));
+  facts.payment_offered = paymentMethods([...scan.payment, ...structuredPayments(doc)].join(" "));
   if (PRIVATE_SELLER_PLATFORMS.has(facts.platform)) return;
   const orgs = organizations(doc);
   facts.organization_ld = orgs.slice(0, 10).map(trim);
@@ -432,6 +478,52 @@ function productIds(facts: PageFacts, url: string): Record<string, string> {
   const asin = facts.platform === "amazon" ? ASIN_RE.exec(url.split("?")[0] ?? "") : null;
   if (asin?.[1]) ids.asin = asin[1];
   return ids;
+}
+
+function paymentMethods(value: string): string[] {
+  return PAYMENT_METHODS.filter(([, re]) => re.test(value)).map(([name]) => name);
+}
+
+const PAYMENT_KEYS = new Set(["paymentAccepted", "acceptedPaymentMethod"]);
+
+/**
+ * The payment methods the page's JSON-LD says it accepts (`paymentAccepted`, `acceptedPaymentMethod`), as text
+ * ("Cash, Credit Card", "http://purl.org/goodrelations/v1#PayPal").
+ */
+function structuredPayments(doc: Document): string[] {
+  const found: string[] = [];
+  const walk = (node: unknown, depth: number): void => {
+    if (depth > 8) return;
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item, depth + 1);
+    } else if (isObject(node)) {
+      for (const [key, value] of Object.entries(node)) {
+        if (PAYMENT_KEYS.has(key)) found.push(...paymentTexts(value));
+        else walk(value, depth + 1);
+      }
+    }
+  };
+  for (const script of Array.from(doc.querySelectorAll("script"))) {
+    if (attr(script, "type") !== "application/ld+json") continue;
+    try {
+      walk(JSON.parse(script.textContent), 0);
+    } catch {
+      continue;
+    }
+  }
+  return found.slice(0, 50);
+}
+
+function paymentTexts(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(paymentTexts);
+  if (isObject(value)) {
+    return ["@id", "@type", "name", "url"].flatMap((k) => {
+      const v = value[k];
+      return typeof v === "string" ? [v] : [];
+    });
+  }
+  return [];
 }
 
 function kinds(node: Json): string[] {

@@ -45,6 +45,7 @@
  ],
  "product_ids": {},
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+15125550142",

@@ -67,6 +67,7 @@
  "payment_methods": [
   "cash"
  ],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [],

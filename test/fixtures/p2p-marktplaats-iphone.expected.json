@@ -75,6 +75,7 @@
  "payment_methods": [
   "bank_transfer"
  ],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [],
