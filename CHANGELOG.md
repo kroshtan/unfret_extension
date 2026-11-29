@@ -8,6 +8,11 @@ backend's changelog, which lists each one published at `/extension`.)
 Free checks for shoppers: no pass, no sign-in, no account. Needs unfret.net on backend 0.16.0 (`minBackendVersion`);
 the release workflow refuses to submit to a store while production is older.
 
+- **`page_facts.stock_left`** (backend: "stock claims across visits"): the count the page's first "only N left"
+  claim names (English, German, Dutch, French), read as the backend reads it, so its scarcity check gets the same
+  count from the extension's facts as from the page. The parity expectations are regenerated with the backend's
+  extractors.
+
 - **Store screenshots for free checks** (`make screenshots`, `store/SUBMIT.md`): the risk level at 4 (the test
   shop), 3 and 2, and 0; the "Wrong result?" form; the popup before a check and while free deep checks are paused.
   No pass, packs or balance. `make screenshots-capture` checks only the test shop now, as a free deep check with its

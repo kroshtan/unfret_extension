@@ -101,6 +101,7 @@
  "checkboxes": [],
  "timers": [],
  "fee_mentions": [],
+ "stock_left": null,
  "vat_ids": [],
  "legal_mentions": [],
  "copyright_lines": [],

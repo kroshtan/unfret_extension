@@ -37,6 +37,7 @@
  "checkboxes": [],
  "timers": [],
  "fee_mentions": [],
+ "stock_left": null,
  "vat_ids": [
   "NL123456789B01"
  ],

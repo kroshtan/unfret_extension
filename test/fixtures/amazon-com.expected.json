@@ -115,6 +115,7 @@
   "script src: https://www.amazon.com/js/countdown-deal.js"
  ],
  "fee_mentions": [],
+ "stock_left": null,
  "vat_ids": [],
  "legal_mentions": [],
  "copyright_lines": [],

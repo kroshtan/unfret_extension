@@ -80,6 +80,7 @@
  "fee_mentions": [
   "Short Processing fee of £1"
  ],
+ "stock_left": null,
  "vat_ids": [],
  "legal_mentions": [
   "Company number 12345678, registered in England"

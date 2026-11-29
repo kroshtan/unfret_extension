@@ -45,6 +45,7 @@
  "checkboxes": [],
  "timers": [],
  "fee_mentions": [],
+ "stock_left": null,
  "vat_ids": [],
  "legal_mentions": [
   "example Impressum: Lumen Store GmbH, Handelsregister HRB 12345 B"
