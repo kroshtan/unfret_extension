@@ -5,10 +5,11 @@ manifest built by `scripts/manifest.mjs` (Chrome store build: `dist/chrome`).
 
 ## Single purpose
 
-Unfret has one purpose: when the user clicks "Check this page" (or the "Quick check"), it checks the product page in
-the current tab for shops that may not deliver, products that may not work as described, dropshipped generic goods,
-fake discounts and manipulative sales tricks, and shows how risky the page looks (a level from 0 to 4) and why, in
-plain words.
+Unfret has one purpose: when the user clicks "Check this page" (or the "Quick check"), it checks the page in the
+current tab (a shop, a product page, a second-hand ad or a service provider's site) for risks to the buyer before
+they pay, and shows one risk level from 0 to 4 and the reasons behind it, in plain words: whether the order may not
+arrive or may not be safe, may not work as described, may cost more than it's worth, or comes with pressure and
+tricks.
 
 ## Permission justifications
 
@@ -18,7 +19,8 @@ standing access to any website.
 
 **scripting**: Used together with activeTab to run the page reader (`extract.js`) in the tab the user chose to check.
 It collects the product facts (title, brand, seller, price, ratings, review texts, shop policies), the contact details
-the shop publishes about itself, the names in the page's code that identify its apps (class names, ids and data
+the shop or service provider publishes about itself, on a second-hand ad the ad's text, the item details and what the
+platform shows about the seller's account (never the seller's name), the names in the page's code that identify its apps (class names, ids and data
 attribute names, without their values) and the other sites it refers to, and the visible text, with account menus, forms and typed input, checkout and
 delivery areas and the user's own addresses removed. Nothing is injected anywhere else.
 
@@ -29,7 +31,7 @@ was made from (for "Wrong result?"), and that result's shared link and delete co
 no sign-in and no browsing history are stored. (Older versions kept an anonymous pass; it is deleted on update.)
 
 **declarativeContent**: Lets the browser itself show a small marker on the toolbar icon on supported marketplace
-product pages (Amazon, bol.com), so the user knows a check is possible there. The extension never sees those pages:
+product pages (Amazon, bol.com, Walmart), so the user knows a check is possible there. The extension never sees those pages:
 the browser applies the rule, and no page access is granted.
 
 **Optional host permissions (http://localhost/\_, http://127.0.0.1/\_)**: Requested only if a developer chooses a

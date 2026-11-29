@@ -4,11 +4,9 @@ Everything Claude could prepare is in this folder. These are the steps only you 
 
 ## Before you upload
 
-- [ ] **Production on the current backend, on mainnet.** The store build talks to https://unfret.net, so
-      production must run the release with no trial, the pack prices, card payments and the admin grant endpoint,
-      started by you with the Deploy production workflow.
-- [ ] **Card payments live on production** (Polar ID check done, production token and webhook set). Until then,
-      take "which you can also top up by card" and "a little more by card" out of both listing texts.
+- [ ] **Production on the current backend.** The store build talks to https://unfret.net, so production must run a
+      backend that gives shoppers free checks with no pass (`minBackendVersion` in `package.json`), started by you
+      with the Deploy production workflow.
 - [ ] **Review the privacy statement** at https://unfret.net/privacy (the store links to it, and its wording on
       Scaleway still needs your check).
 - [x] **Approve the icon and promo images** (approved 2026-11-09): `icons/icon-128.png`,
@@ -145,7 +143,7 @@ The API v2 also accepts a Google Cloud service account linked to the publisher
    ```
 
 3. Forgejo secrets: `AMO_JWT_ISSUER` = `jwt_issuer`, `AMO_JWT_SECRET` = `jwt_secret`. Optionally
-   `AMO_APPROVAL_NOTES`: the "Notes to reviewer" block from [AMO.md](AMO.md) with the test key filled in; each new
+   `AMO_APPROVAL_NOTES`: the "Notes to reviewer" block from [AMO.md](AMO.md) (no test key since 0.14.0); each new
    version then carries it (sent in a request of its own, and added on a re-run if it is missing).
 
 ### Microsoft Edge Add-ons: an API key
@@ -169,13 +167,12 @@ The API can't create an item or fill in its listing: the first version goes thro
 4. **Privacy practices**: copy from `store/privacy-practices.md` (single purpose, one justification per permission,
    remote code "No", the data usage ticks and certifications, privacy policy URL).
 5. **Distribution**: public, all regions (or start with the EU and US).
-6. **Test instructions**: create the reviewer's test key as in `store/reviewer-notes.md` and paste its block with the
-   key filled in.
+6. **Test instructions**: paste the block in `store/reviewer-notes.md` (no test key since 0.14.0).
 7. **Submit for review.** Choose "Defer publishing" if you want to press Publish yourself after approval. Reviews
-   usually take a few days; first submissions with a payment flow can take longer.
+   usually take a few days.
 
 ## After approval
 
 - The store version gets its own extension ID. The self-hosted channel (https://unfret.net/extension) keeps
-  ID `kpllgmbgfmnlpnmkibmhflkafhilckfe`; both talk to the same API, and accounts work in both.
+  ID `kpllgmbgfmnlpnmkibmhflkafhilckfe`; both talk to the same API.
 - When the store version is live, retire the self-hosted production channel (the dev channel stays, by policy).

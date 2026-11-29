@@ -32,6 +32,13 @@ the release workflow refuses to submit to a store while production is older.
   report keeps (the page, never who sent it). No test key for reviewers; AMO's "requires payment" is unticked. The
   screenshots are new for this release (above). `minBackendVersion` is 0.16.0 (the
   backend release with free checks for shoppers).
+- **Store texts for consumer protection** (`store/`, `package.json`): the listing opens with the wider question (is
+  it safe to buy this, here, at this price?) and the risk level, not fake-shop detection; fake shops, fake discounts
+  and dropshipping are examples further down. The summary (the manifest's `description`) is "Check a shop, ad or
+  product before you pay. Free, no account: one risk level from 0 to 4, and the reasons why." The free budget is
+  funded by the developer and by donations. AMO's summary and tags, Edge's search terms, the reviewer notes, the
+  single purpose and the marquee's line follow; the icon hint's marketplaces now include Walmart in the
+  privacy-practices answers.
 - **"Wrong result?" is one flow** (backend: 'one "Wrong result?" flow'). Under a result with a `label_token`: pick
   the level you think is right (ours marked), mark shown findings as wrong, open "Something missing?" for findings it
   didn't show (a short list of the catalogue's types), then `POST /v1/labels` with the token, the request exactly as

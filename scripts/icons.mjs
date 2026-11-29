@@ -31,7 +31,7 @@ function promo(width, height, { mark, title, line, sub }) {
     <img src="${MARK}" width="${mark}" height="${mark}">
     <div><div style="font-size:${title}px;font-weight:700;letter-spacing:-0.02em;line-height:1">Unfret</div>
     <div style="font-size:${line}px;margin-top:${Math.round(line * 0.5)}px;color:#1f5f50">Check before you pay.</div>
-    ${sub ? `<div style="font-size:${sub}px;margin-top:${Math.round(sub * 0.6)}px;color:#3d6e62;max-width:${Math.round(width * 0.5)}px">Fake sellers on marketplaces, fake shops, fake discounts and dropshipping, spotted before you buy.</div>` : ""}
+    ${sub ? `<div style="font-size:${sub}px;margin-top:${Math.round(sub * 0.6)}px;color:#3d6e62;max-width:${Math.round(width * 0.5)}px">Shops, ads and products: one risk level from 0 to 4, and the reasons why. Free, no account.</div>` : ""}
     </div></body>`;
 }
 

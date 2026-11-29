@@ -2,7 +2,7 @@
   "name": "unfret-extension",
   "version": "0.14.0",
   "minBackendVersion": "0.16.0",
-  "description": "Is this shop legit? Catch fake sellers on marketplaces, fake shops, fake discounts and dropshipping before you buy.",
+  "description": "Check a shop, ad or product before you pay. Free, no account: one risk level from 0 to 4, and the reasons why.",
   "private": true,
   "license": "MIT",
   "type": "module",

@@ -7,8 +7,10 @@ needed.
 ## Test instructions (paste)
 
 ```
-Unfret checks a product page when you click its toolbar button. Checks are free; there is no account, sign-in or
-key, so nothing needs to be set up for this review.
+Unfret is a consumer protection check. When you click its toolbar button, it checks the page you're on (a shop, a
+product page, a second-hand ad or a service provider's site) and answers with a risk level from 0 to 4 and the
+reasons behind it. Checks are free; there is no account, sign-in or key, so nothing needs to be set up for this
+review.
 
 1. Install the extension and pin it to the toolbar.
 2. Click the Unfret icon and read the first-run screen, then click "I agree".
