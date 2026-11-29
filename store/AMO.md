@@ -67,10 +67,10 @@ The listing (texts, images, categories, privacy policy) isn't touched. Review th
 
 **Add-on URL**: `unfret`
 
-**Summary** (≤ 250 characters; 204):
+**Summary** (≤ 250 characters; 212):
 
 ```
-Is this shop legit? Catch fake sellers on Amazon and other marketplaces, fake shops, fake discounts and dropshipping before you buy, in plain words. Free, with no account. Nothing is read until you click.
+Check a shop, product page, second-hand ad or service provider's site before you pay. Free, no account: one risk level from 0 to 4, and the reasons why, worst first, with sources. Nothing is read until you click.
 ```
 
 **Description**: the Chrome description in [listing.en.md](listing.en.md), unchanged (AMO accepts plain text with
@@ -78,10 +78,10 @@ blank lines between paragraphs and "•" bullets).
 
 **Categories** (Firefox, up to two): **Shopping**, **Privacy & Security**.
 
-**Tags**: shopping, scam, fake shop, dropshipping, reviews, fake discounts.
+**Tags**: shopping, consumer protection, fake shop, fake discounts, dropshipping, reviews.
 
 **This add-on requires payment, non-free services or software**: **untick it** (since 0.14.0 quick and deep checks
-are free for shoppers, with no account; donations buy nothing).
+are free for shoppers, with no account; donations buy nothing, and there is nothing to buy).
 
 **Support email**: the public contact address. **Support website**: https://unfret.net
 

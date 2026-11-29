@@ -73,7 +73,7 @@ After the first version exists (it may still be in certification):
 
 4. **You**: Forgejo secrets (git.kroshtan.com → kroshtan/unfret_extension → Settings → Actions → Secrets):
    `EDGE_PRODUCT_ID`, `EDGE_CLIENT_ID`, `EDGE_API_KEY`. Optionally `EDGE_CERTIFICATION_NOTES`: the test
-   instructions block from [reviewer-notes.md](reviewer-notes.md) with a test key filled in; each submission then
+   instructions block from [reviewer-notes.md](reviewer-notes.md) (no test key since 0.14.0); each submission then
    carries it after the list of changes.
 5. **You**: check it with a dry run: Actions → **Release to the extension stores** → `stores` `edge`, **Dry run**
    ticked. It shows the requests a real run would send, secrets as `<NAME>`, and sends none.
@@ -115,11 +115,11 @@ store's message; fix them in Partner Center and run again.
 
 **Extension name**: Unfret (from the manifest; read-only in Partner Center).
 
-**Short description** (from the manifest's `description`, i.e. `package.json`'s; read-only in Partner Center, 115
+**Short description** (from the manifest's `description`, i.e. `package.json`'s; read-only in Partner Center, 110
 characters):
 
 ```
-Is this shop legit? Catch fake sellers on marketplaces, fake shops, fake discounts and dropshipping before you buy.
+Check a shop, ad or product before you pay. Free, no account: one risk level from 0 to 4, and the reasons why.
 ```
 
 **Description** (250 to 10,000 characters): the Chrome description in [listing.en.md](listing.en.md), unchanged
@@ -127,17 +127,17 @@ Is this shop legit? Catch fake sellers on marketplaces, fake shops, fake discoun
 
 **Category**: Shopping.
 
-**Search terms** (at most 7 terms of at most 30 characters, 21 words in all; not shown to users; 7 terms, 14
+**Search terms** (at most 7 terms of at most 30 characters, 21 words in all; not shown to users; 7 terms, 17
 words):
 
 ```
+consumer protection
+is this shop safe
 fake shop checker
-free shopping checker
 fake discount
 dropshipping
+second-hand ad check
 Fakespot alternative
-shopping safety
-product reviews
 ```
 
 **Images**:
