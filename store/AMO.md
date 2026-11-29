@@ -96,7 +96,7 @@ the page, select all, copy), keeping the link at the top: "The current version i
 ## Notes to reviewer (paste)
 
 The `AMO_APPROVAL_NOTES` secret holds this block (update it to this text: since 0.14.0 there is no test key);
-without the secret, paste it in the Developer Hub (the version → **Notes to Reviewer**). The testing steps match the Chrome reviewer's in
+without the secret, paste it in the Developer Hub (the version → **Notes to Reviewer**). The testing steps match the Edge notes for certification in
 [reviewer-notes.md](reviewer-notes.md); the build and data paragraphs are AMO's own.
 
 ```

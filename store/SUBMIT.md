@@ -167,7 +167,8 @@ The API can't create an item or fill in its listing: the first version goes thro
 4. **Privacy practices**: copy from `store/privacy-practices.md` (single purpose, one justification per permission,
    remote code "No", the data usage ticks and certifications, privacy policy URL).
 5. **Distribution**: public, all regions (or start with the EU and US).
-6. **Test instructions**: paste the block in `store/reviewer-notes.md` (no test key since 0.14.0).
+6. **Test instructions**: paste the "Chrome Web Store: Test instructions" block in `store/reviewer-notes.md` (the
+   field takes at most 500 characters; no test key since 0.14.0).
 7. **Submit for review.** Choose "Defer publishing" if you want to press Publish yourself after approval. Reviews
    usually take a few days.
 

@@ -17,6 +17,9 @@ the release workflow refuses to submit to a store while production is older.
   it (README, "Run it against your own server"). `make store-package` refuses a package with any host permission or
   another `connect-src`; the smoke test runs its checks against the mock API with Unfret Dev.
   `store/privacy-practices.md` drops the optional host permissions' justification.
+- **Chrome Web Store test instructions within 500 characters** (`store/reviewer-notes.md`). The dashboard's "Test
+  instructions" field takes at most 500 characters, so the Chrome block is a short one (488); the longer block stays
+  as Edge's notes for certification, which allow more (`store/EDGE.md`, the `EDGE_CERTIFICATION_NOTES` secret).
 
 - **`page_facts.stock_left`** (backend: "stock claims across visits"): the count the page's first "only N left"
   claim names (English, German, Dutch, French), read as the backend reads it, so its scarcity check gets the same
