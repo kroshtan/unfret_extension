@@ -89,4 +89,42 @@ const SCORER_FIELDS = [
   "json_ld",
   "seller_profile",
   "listing",
+  "payment_methods",
+  "payment_offered",
 ];
+
+// Buyer protection (backend #389): a method is recourse only when the page shows it as offered, in a visible
+// payment-methods area or its structured data; mentions count only where the shopper can see them. The fixtures'
+// expectations come from the backend; these name what each case is for, so a regenerated expectation that loses it
+// fails here too.
+describe("payment methods offered, as the backend reads them", () => {
+  const read = (name: string): { methods: string[]; offered: string[] } => {
+    const { html, url } = load(name);
+    const facts = extractFacts(new DOMParser().parseFromString(html, "text/html"), html, url);
+    return { methods: facts.payment_methods, offered: facts.payment_offered };
+  };
+
+  it("hidden Visa and PayPal text, hidden icons and a hidden payment area count for nothing", () => {
+    expect(read("payment-hidden-text")).toEqual({ methods: ["bank_transfer"], offered: [] });
+  });
+
+  it("free-text mentions are mentions, not offered methods", () => {
+    const { methods, offered } = read("payment-free-text");
+    expect(new Set(methods)).toEqual(new Set(["paypal", "visa", "apple_pay", "bank_transfer"]));
+    expect(offered).toEqual([]);
+  });
+
+  it("visible payment icons are offered (alt, aria-label, title, an SVG's title), not hidden or checkout ones", () => {
+    const { offered } = read("payment-icons");
+    expect(offered).toEqual(expect.arrayContaining(["visa", "paypal", "mastercard", "google_pay", "sofort"]));
+    expect(offered).not.toContain("klarna");
+    expect(offered).not.toContain("ideal");
+  });
+
+  it("structured data's paymentAccepted and acceptedPaymentMethod are offered", () => {
+    expect(read("payment-structured")).toEqual({
+      methods: ["bank_transfer"],
+      offered: ["paypal", "credit_card", "mastercard", "klarna", "cash"],
+    });
+  });
+});

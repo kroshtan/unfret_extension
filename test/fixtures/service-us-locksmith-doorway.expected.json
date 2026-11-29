@@ -47,6 +47,7 @@
  "payment_methods": [
   "cash"
  ],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+18885550199",

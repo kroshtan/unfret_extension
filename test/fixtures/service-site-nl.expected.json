@@ -60,6 +60,7 @@
   "klarna",
   "cash"
  ],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+318001234",

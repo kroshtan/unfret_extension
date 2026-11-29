@@ -21,6 +21,16 @@ the release workflow refuses to submit to a store while production is older.
   instructions" field takes at most 500 characters, so the Chrome block is a short one (488); the longer block stays
   as Edge's notes for certification, which allow more (`store/EDGE.md`, the `EDGE_CERTIFICATION_NOTES` secret).
 
+- **`page_facts.payment_offered`: buyer-protection credit again** (backend #389, "recourse only from offered
+  methods"). The backend now counts a card, PayPal or another protected method as recourse only when the page shows
+  it as offered, and the extension didn't send that, so every check from the extension lost the credit and scored
+  riskier than it should. The extension now reads it as the backend does: the methods in a visible payment-methods
+  area (the payment icons: their text, alt texts, `aria-label`s and titles, an SVG's `<title>`) and the page's
+  structured data (`paymentAccepted`, `acceptedPaymentMethod`). Checkout areas are never read. `payment_methods` is
+  now read from visible text and image alts only, so hidden "Visa" or "PayPal" text no longer counts. Hidden means
+  hidden by the element's own markup (the `hidden` attribute or an inline style), as the backend reads it. The JSON
+  schema is regenerated from the backend's model, and parity fixtures cover hidden text, free-text mentions,
+  payment icons and structured data. Needs backend 0.16.0 (an older one refuses the new field).
 - **`page_facts.stock_left`** (backend: "stock claims across visits"): the count the page's first "only N left"
   claim names (English, German, Dutch, French), read as the backend reads it, so its scarcity check gets the same
   count from the extension's facts as from the page. The parity expectations are regenerated with the backend's

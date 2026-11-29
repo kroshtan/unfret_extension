@@ -50,6 +50,7 @@
   "apple_pay",
   "cash"
  ],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+14155550123",

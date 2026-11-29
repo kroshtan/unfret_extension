@@ -55,6 +55,7 @@
  "payment_methods": [
   "cash"
  ],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+319001234567",

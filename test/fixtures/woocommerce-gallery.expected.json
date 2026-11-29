@@ -73,6 +73,7 @@
  "payment_methods": [
   "ideal"
  ],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [],

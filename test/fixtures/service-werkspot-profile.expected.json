@@ -73,6 +73,7 @@
  "image_urls": [],
  "product_ids": {},
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [
   {
    "number": "+31202154000",

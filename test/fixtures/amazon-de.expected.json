@@ -76,6 +76,7 @@
   "asin": "B0TEST1234"
  },
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [],

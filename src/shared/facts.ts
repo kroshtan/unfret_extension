@@ -198,7 +198,13 @@ export interface PageFacts {
   policy_links: Record<string, string>;
   image_urls: string[];
   product_ids: Record<string, string>;
+  /** Payment methods the page mentions where the shopper can see it (paypal, ideal, crypto, …). */
   payment_methods: string[];
+  /**
+   * Payment methods the page shows as offered: in a visible payment-methods area (the payment icons) or its
+   * structured data (paymentAccepted, acceptedPaymentMethod). Only these count as recourse (backend 0.16.0).
+   */
+  payment_offered: string[];
   phones: Phone[];
   emails: Email[];
   addresses: string[];
@@ -254,6 +260,7 @@ export function emptyFacts(url = ""): PageFacts {
     image_urls: [],
     product_ids: {},
     payment_methods: [],
+    payment_offered: [],
     phones: [],
     emails: [],
     addresses: [],

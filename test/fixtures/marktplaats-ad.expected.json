@@ -57,6 +57,7 @@
   "bank_transfer",
   "tikkie"
  ],
+ "payment_offered": [],
  "phones": [],
  "emails": [],
  "addresses": [],

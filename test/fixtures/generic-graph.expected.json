@@ -100,6 +100,7 @@
   "gtin13": "8712345678901"
  },
  "payment_methods": [],
+ "payment_offered": [],
  "phones": [],
  "emails": [
   {
