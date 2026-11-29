@@ -7,8 +7,9 @@
 //                                             turns into the very same Firefox zip
 //   dist/store/SHA256SUMS
 // It refuses a package that isn't exactly dist/<browser> at package.json's version, that carries a `key` or
-// `update_url` (the stores assign their own ID and updates), or that talks to anything but the production API, and
-// a source zip from a working tree with uncommitted changes.
+// `update_url` (the stores assign their own ID and updates), that asks for any host permission (optional ones too:
+// a local server is Unfret Dev's), or that talks to anything but the production API, and a source zip from a working
+// tree with uncommitted changes.
 // The "Release to the extension stores" workflow runs this; locally: `make store-package`.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -29,11 +30,14 @@ export function storeProblems(dir, zipPath, version) {
   if (manifest.version !== version)
     problems.push(`version ${manifest.version}, package.json says ${version}`);
   if (manifest.name !== "Unfret") problems.push(`name ${JSON.stringify(manifest.name)}`);
-  for (const field of ["key", "update_url"])
+  for (const field of ["key", "update_url", "host_permissions", "optional_host_permissions"])
     if (field in manifest) problems.push(`manifest has \`${field}\``);
   if (manifest.content_scripts !== undefined) problems.push("manifest has content scripts");
-  if (!manifest.content_security_policy?.extension_pages?.includes(`connect-src ${API_ORIGIN} `)) {
-    problems.push("CSP doesn't name the production API");
+  const connect = /(?:^|;)\s*connect-src ([^;]*)/u.exec(
+    manifest.content_security_policy?.extension_pages ?? "",
+  );
+  if (connect?.[1]?.trim() !== API_ORIGIN) {
+    problems.push("CSP's connect-src isn't the production API alone");
   }
   const scripts = readdirSync(dir, { recursive: true }).filter((name) => String(name).endsWith(".js"));
   for (const name of scripts) {

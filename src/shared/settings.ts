@@ -6,16 +6,20 @@
 // Set by the build: the dev deployment for "Unfret Dev", production for everything else (and in tests).
 declare const __UNFRET_API__: string | undefined;
 export const DEFAULT_API_BASE = typeof __UNFRET_API__ === "string" ? __UNFRET_API__ : "https://unfret.net";
-/** Origins allowed as a development override (they need an optional host permission). */
+// Set by the build: true only in Unfret Dev, the one build with the optional localhost permission. The store builds
+// and the self-hosted production build refuse a local server (and in tests, unless a test says otherwise).
+declare const __UNFRET_LOCAL__: boolean | undefined;
+export const LOCAL_SERVER_ALLOWED = typeof __UNFRET_LOCAL__ === "boolean" ? __UNFRET_LOCAL__ : false;
+/** Origins allowed as a development override in Unfret Dev (they need its optional host permission). */
 export const DEV_ORIGINS = ["http://localhost", "http://127.0.0.1"];
 
 /**
- * The API base, normalised (no trailing slash): this build's own API or a local dev server, and the default for
- * anything else. The extension pages can reach nothing else (CSP), so a stored dev-deployment URL from before Unfret
- * Dev existed (0.8.0) falls back to the default here.
+ * The API base, normalised (no trailing slash): this build's own API or, in Unfret Dev only, a local dev server; the
+ * default for anything else. The extension pages can reach nothing else (CSP), so a stored dev-deployment URL from
+ * before Unfret Dev existed (0.8.0), or a local server stored by a build before 0.14.0, falls back to the default.
  */
-export function normaliseApiBase(value: string | undefined): string {
-  if (!value) return DEFAULT_API_BASE;
+export function normaliseApiBase(value: string | undefined, allowLocal = LOCAL_SERVER_ALLOWED): string {
+  if (!value || !allowLocal) return DEFAULT_API_BASE;
   try {
     const url = new URL(value);
     const isLocal = DEV_ORIGINS.some((o) => url.origin === o || url.origin.startsWith(`${o}:`));
@@ -26,8 +30,8 @@ export function normaliseApiBase(value: string | undefined): string {
   }
 }
 
-export function isDevBase(apiBase: string): boolean {
-  return normaliseApiBase(apiBase) !== DEFAULT_API_BASE;
+export function isDevBase(apiBase: string, allowLocal = LOCAL_SERVER_ALLOWED): boolean {
+  return normaliseApiBase(apiBase, allowLocal) !== DEFAULT_API_BASE;
 }
 
 export async function loadSettings(): Promise<{ apiBase: string }> {

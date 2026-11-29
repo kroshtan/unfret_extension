@@ -49,10 +49,13 @@ dataset are private.
 ## Run it against your own server
 
 Start the backend on your machine ([its README](https://git.kroshtan.com/kroshtan/unfret_backend#run-your-own):
-Docker Compose, an LLM API key, two secrets), build the extension (`make install build-dev`), load `dist/chrome` or
-`dist/firefox` unpacked (see [Development](#development)) and set the API base in the extension's settings to
-`http://localhost:8080`. The settings accept only `localhost` and `127.0.0.1`; for a server elsewhere, change the API
-origin in `scripts/manifest.mjs` and build your own copy.
+Docker Compose, an LLM API key, two secrets), build the extension (`make install build-dev`), load **Unfret Dev**
+(`dist/chrome-dev`) unpacked in a Chromium browser (see [Development](#development)) and set the API base under
+"Server (for development)" in its settings to `http://localhost:8080`; the browser asks you to allow access to that
+address. Only Unfret Dev has this setting: the store builds (`dist/chrome`, `dist/firefox`) and the self-hosted
+`dist/chrome-selfhosted` hold no host permission, not even an optional one, and always use https://unfret.net. The
+setting accepts only `localhost` and `127.0.0.1`; for a server elsewhere, or for Firefox, change the API origin in
+`scripts/manifest.mjs` and build your own copy.
 
 ## How it works
 
@@ -131,13 +134,15 @@ test/           unit, parity (jsdom vs the Python extractors), mock API; smoke/ 
 
 ## Permissions
 
-| Permission                                          | Why                                                                     |
-| --------------------------------------------------- | ----------------------------------------------------------------------- |
-| `activeTab`                                         | Read the page you clicked on (any shop, marketplaces too), only then    |
-| `scripting`                                         | Inject the extractor into that tab                                      |
-| `storage`                                           | Your consent and settings; nothing else                                 |
-| `declarativeContent` (Chromium)                     | The browser marks the icon on marketplace product pages; no page access |
-| optional `http://localhost/*`, `http://127.0.0.1/*` | Only if you point the extension at a local dev server                   |
+| Permission                      | Why                                                                     |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `activeTab`                     | Read the page you clicked on (any shop, marketplaces too), only then    |
+| `scripting`                     | Inject the extractor into that tab                                      |
+| `storage`                       | Your consent and settings; nothing else                                 |
+| `declarativeContent` (Chromium) | The browser marks the icon on marketplace product pages; no page access |
+
+No host permissions, not even optional ones. Only the Unfret Dev build adds an optional `http://localhost/*` and
+`http://127.0.0.1/*`, asked for when a developer points it at a local server.
 
 ## Development
 
@@ -156,8 +161,9 @@ Load unpacked:
 - **Firefox**: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → `dist/firefox/manifest.json`.
   Firefox has no `declarativeContent`, so it shows no marketplace marker; analysis works the same.
 
-To use a local backend, set the API base in the extension's settings to e.g. `http://localhost:8080` (the browser
-asks for access to that address; see [Run it against your own server](#run-it-against-your-own-server)).
+To use a local backend, load `dist/chrome-dev` (Unfret Dev) unpacked and set the API base in its settings to e.g.
+`http://localhost:8080` (the browser asks for access to that address; see
+[Run it against your own server](#run-it-against-your-own-server)). The other builds have no such setting.
 
 `make build` writes four builds: `dist/chrome` (the store variant, zipped as `dist/unfret-chrome-<version>.zip`),
 `dist/chrome-selfhosted` (with the update URL and public key, signed into a CRX by `make release`), `dist/chrome-dev`
@@ -165,7 +171,8 @@ and `dist/firefox` (built, not published).
 
 `dist/chrome-dev` is **Unfret Dev**: a separate extension (ID `phokojgbhkfcejnnocokabdjoljdfgpl`, grey icon with a
 DEV label) that talks only to the dev deployment (dev.unfret.net, devnet) and updates from there. Install it
-next to Unfret to test; the production extension never talks to dev. The version comes from `package.json`. `make release` produces the signed
+next to Unfret to test; the production extension never talks to dev. It is also the only build that can use a local
+server. The version comes from `package.json`. `make release` produces the signed
 self-hosted release in `dist/release/` (see [INSTALL.md](INSTALL.md#for-maintainers-making-a-release)).
 
 ### Pull requests and CI

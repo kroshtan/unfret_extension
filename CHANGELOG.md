@@ -8,6 +8,19 @@ backend's changelog, which lists each one published at `/extension`.)
 Free checks for shoppers: no pass, no sign-in, no account. Needs unfret.net on backend 0.16.0 (`minBackendVersion`);
 the release workflow refuses to submit to a store while production is older.
 
+- **No host permissions in the store builds, not even optional ones.** The Chrome Web Store / Edge build
+  (`dist/chrome`), the Firefox build (AMO) and the self-hosted `dist/chrome-selfhosted` no longer declare the
+  optional `http://localhost/*` and `http://127.0.0.1/*`, and their CSP's `connect-src` is the API origin alone, so
+  no store asks for a justification. Their settings no longer show "Server (for development)", and a local server
+  stored by an older version falls back to https://unfret.net (`normaliseApiBase`, set by the build). Only Unfret Dev
+  (`dist/chrome-dev`) keeps the local-server setting and its optional permission: developers with a local backend use
+  it (README, "Run it against your own server"). `make store-package` refuses a package with any host permission or
+  another `connect-src`; the smoke test runs its checks against the mock API with Unfret Dev.
+  `store/privacy-practices.md` drops the optional host permissions' justification.
+- **Chrome Web Store test instructions within 500 characters** (`store/reviewer-notes.md`). The dashboard's "Test
+  instructions" field takes at most 500 characters, so the Chrome block is a short one (488); the longer block stays
+  as Edge's notes for certification, which allow more (`store/EDGE.md`, the `EDGE_CERTIFICATION_NOTES` secret).
+
 - **`page_facts.stock_left`** (backend: "stock claims across visits"): the count the page's first "only N left"
   claim names (English, German, Dutch, French), read as the backend reads it, so its scarcity check gets the same
   count from the extension's facts as from the page. The parity expectations are regenerated with the backend's

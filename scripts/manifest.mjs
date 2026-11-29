@@ -10,12 +10,19 @@ export const UPDATE_URL = `${API_ORIGIN}/extension/updates.xml`;
 // deployment, so testing never touches the production install.
 export const DEV_API_ORIGIN = "https://dev.unfret.net";
 export const DEV_UPDATE_URL = `${DEV_API_ORIGIN}/extension/updates-dev.xml`;
-// A local server: optional, asked for only when chosen in the options (no install warning).
+// A local server, for developers running their own backend: only Unfret Dev offers it, as an optional permission
+// asked for when chosen in the options (no install warning). The store builds (chrome, firefox) and the self-hosted
+// production build hold no host permission at all, so no store asks for a justification.
 export const LOCAL_PERMISSIONS = ["http://localhost/*", "http://127.0.0.1/*"];
 
 /** The API origin a build talks to. */
 export function apiOrigin(browser) {
   return browser === "chrome-dev" ? DEV_API_ORIGIN : API_ORIGIN;
+}
+
+/** Whether a build can be pointed at a local server (Unfret Dev only). */
+export function allowsLocalServer(browser) {
+  return browser === "chrome-dev";
 }
 
 const ICONS = {
@@ -33,6 +40,7 @@ export function manifest(browser, { version, description, publicKey }) {
   const chromium = browser !== "firefox";
   const api = apiOrigin(browser);
   const name = browser === "chrome-dev" ? "Unfret Dev" : "Unfret";
+  const local = allowsLocalServer(browser);
   const base = {
     manifest_version: 3,
     name,
@@ -45,10 +53,10 @@ export function manifest(browser, { version, description, publicKey }) {
     permissions: ["activeTab", "storage", "scripting", ...(chromium ? ["declarativeContent"] : [])],
     // The API is reached through its CORS (it allows extension origins). No content scripts: the extension is
     // injected into no page on its own, only into the tab you clicked the toolbar button on (activeTab).
-    optional_host_permissions: LOCAL_PERMISSIONS,
+    ...(local ? { optional_host_permissions: LOCAL_PERMISSIONS } : {}),
     content_security_policy: {
-      // Extension pages may only talk to the Unfret API (or a local dev server).
-      extension_pages: `script-src 'self'; object-src 'self'; connect-src ${api} http://localhost:* http://127.0.0.1:*`,
+      // Extension pages may only talk to this build's Unfret API (and, in Unfret Dev, a local server).
+      extension_pages: `script-src 'self'; object-src 'self'; connect-src ${api}${local ? " http://localhost:* http://127.0.0.1:*" : ""}`,
     },
   };
   if (browser === "chrome") {

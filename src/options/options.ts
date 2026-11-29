@@ -1,4 +1,4 @@
-/** Options: "Your reports" (the optional contributor key and leaderboard), the API base URL. */
+/** Options: "Your reports" (the optional contributor key and leaderboard) and, in Unfret Dev only, the API base URL. */
 
 import { ApiError, type Contributor, UnfretApi } from "../api/client.js";
 import { contributorKey, dropContributorKey, ensureContributorKey } from "../shared/contributor.js";
@@ -7,6 +7,7 @@ import {
   forgetOldAccount,
   isDevBase,
   loadSettings,
+  LOCAL_SERVER_ALLOWED,
   normaliseApiBase,
   PRIVACY_URL,
   saveApiBase,
@@ -33,6 +34,8 @@ function input(id: string): HTMLInputElement {
 }
 
 async function save(value: string): Promise<void> {
+  // Only Unfret Dev can use another server; the store and self-hosted builds have no permission for one.
+  if (!LOCAL_SERVER_ALLOWED) return;
   const wanted = value.trim();
   const normalised = normaliseApiBase(wanted);
   if (wanted && normalised === DEFAULT_API_BASE && new URL(DEFAULT_API_BASE).origin !== safeOrigin(wanted)) {
@@ -166,10 +169,11 @@ async function renderLeaderboard(): Promise<void> {
 async function init(): Promise<void> {
   void forgetOldAccount();
   el("privacy-link").setAttribute("href", PRIVACY_URL);
+  // The local-server setting exists only in Unfret Dev; elsewhere the section stays hidden.
+  el("server").hidden = !LOCAL_SERVER_ALLOWED;
   el("server-help").textContent =
     `The default is ${DEFAULT_API_BASE}. For development, http://localhost or http://127.0.0.1 (any port) can be ` +
-    "used; the browser asks you to allow access to it. Testing against the dev deployment is done with the separate " +
-    "Unfret Dev extension.";
+    "used; the browser asks you to allow access to it.";
   const { apiBase } = await loadSettings();
   input("api-base").value = apiBase;
   el("support-link").setAttribute("href", `${apiBase}${SUPPORT_PATH}`);

@@ -92,15 +92,20 @@ describe("timers and hosts", () => {
     expect(TIMER_WAIT_MS).toBe(1_200);
   });
 
-  it("production never reaches the dev deployment (that is Unfret Dev's job); a local server stays optional", () => {
+  it("production never reaches the dev deployment or a local server (both are Unfret Dev's job)", () => {
     const m = manifest("chrome", { version: "0.5.0", description: "x" }) as {
-      optional_host_permissions: string[];
       content_security_policy: { extension_pages: string };
     };
-    expect(m.optional_host_permissions).toEqual(LOCAL_PERMISSIONS);
+    expect(m).not.toHaveProperty("optional_host_permissions");
     expect(m.content_security_policy.extension_pages).not.toContain("dev.unfret");
+    expect(m.content_security_policy.extension_pages).not.toMatch(/localhost|127\.0\.0\.1/u);
     expect(DEFAULT_API_BASE).toBe("https://unfret.net");
-    expect(isDevBase("http://localhost:8080")).toBe(true);
-    expect(isDevBase(DEFAULT_API_BASE)).toBe(false);
+    expect(isDevBase("http://localhost:8080")).toBe(false);
+    expect(isDevBase("http://localhost:8080", true)).toBe(true);
+    expect(isDevBase(DEFAULT_API_BASE, true)).toBe(false);
+    const dev = manifest("chrome-dev", { version: "0.5.0", description: "x", publicKey: "K" }) as {
+      optional_host_permissions: string[];
+    };
+    expect(dev.optional_host_permissions).toEqual(LOCAL_PERMISSIONS);
   });
 });

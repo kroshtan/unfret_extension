@@ -6,7 +6,7 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { manifest } from "../scripts/manifest.mjs";
+import { LOCAL_PERMISSIONS, manifest } from "../scripts/manifest.mjs";
 import { extractFromTab } from "../src/background/inject.js";
 import sites from "../src/shared/sites.json";
 import { isMarketplaceProduct, marketplaceUrlPatterns } from "../src/shared/sites.js";
@@ -21,7 +21,8 @@ describe("manifest permissions", () => {
     const m = manifest(browser, options);
     expect(m.permissions).toEqual(["activeTab", "storage", "scripting", "declarativeContent"]);
     expect(m).not.toHaveProperty("host_permissions");
-    expect(m.optional_host_permissions).toEqual(["http://localhost/*", "http://127.0.0.1/*"]);
+    // No optional host permission either (0.14.0): the stores ask no justification; a local server is Unfret Dev's.
+    expect(m).not.toHaveProperty("optional_host_permissions");
     // No content scripts (0.14.0): with no account, no Unfret page hands the extension anything.
     expect(m).not.toHaveProperty("content_scripts");
   });
@@ -30,6 +31,28 @@ describe("manifest permissions", () => {
     const m = manifest("firefox", options);
     expect(m.permissions).toEqual(["activeTab", "storage", "scripting"]);
     expect(m).not.toHaveProperty("host_permissions");
+    expect(m).not.toHaveProperty("optional_host_permissions");
+  });
+
+  it.each(["chrome", "chrome-selfhosted", "firefox"] as const)(
+    "%s: extension pages reach only the production API, never a local server",
+    (browser) => {
+      const m = manifest(browser, options) as { content_security_policy: { extension_pages: string } };
+      expect(m.content_security_policy.extension_pages).toBe(
+        "script-src 'self'; object-src 'self'; connect-src https://unfret.net",
+      );
+    },
+  );
+
+  it("only Unfret Dev can be pointed at a local server (optional, asked for when chosen)", () => {
+    const m = manifest("chrome-dev", { ...options, publicKey: "DEVKEY" }) as Record<string, unknown> & {
+      content_security_policy: { extension_pages: string };
+    };
+    expect(m).not.toHaveProperty("host_permissions");
+    expect(m.optional_host_permissions).toEqual(LOCAL_PERMISSIONS);
+    expect(m.content_security_policy.extension_pages).toBe(
+      "script-src 'self'; object-src 'self'; connect-src https://dev.unfret.net http://localhost:* http://127.0.0.1:*",
+    );
   });
 
   it("adds no warning-bearing permission over 0.2.0", () => {

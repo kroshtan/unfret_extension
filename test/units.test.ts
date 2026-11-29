@@ -64,15 +64,20 @@ describe("server-sent events", () => {
 });
 
 describe("settings", () => {
-  it("only allows this build's API or a local dev origin", () => {
+  it("only allows this build's API, or a local dev origin in Unfret Dev", () => {
     expect(normaliseApiBase("https://unfret.net/v1/")).toBe(DEFAULT_API_BASE);
     // Stored by 0.5–0.7's "Use the dev server": that is Unfret Dev's job now, so production falls back.
     expect(normaliseApiBase("https://dev.unfret.net")).toBe(DEFAULT_API_BASE);
     expect(normaliseApiBase("https://other.example")).toBe(DEFAULT_API_BASE);
-    expect(normaliseApiBase("http://localhost:8080/")).toBe("http://localhost:8080");
-    expect(normaliseApiBase("http://evil.example")).toBe(DEFAULT_API_BASE);
-    expect(normaliseApiBase("not a url")).toBe(DEFAULT_API_BASE);
-    expect(isDevBase("http://127.0.0.1:9000")).toBe(true);
+    // The store and self-hosted builds (and tests, by default) refuse a local server: no permission for it.
+    expect(normaliseApiBase("http://localhost:8080/")).toBe(DEFAULT_API_BASE);
+    expect(isDevBase("http://127.0.0.1:9000")).toBe(false);
+    // Unfret Dev accepts one.
+    expect(normaliseApiBase("http://localhost:8080/", true)).toBe("http://localhost:8080");
+    expect(normaliseApiBase("http://evil.example", true)).toBe(DEFAULT_API_BASE);
+    expect(normaliseApiBase("https://other.example", true)).toBe(DEFAULT_API_BASE);
+    expect(normaliseApiBase("not a url", true)).toBe(DEFAULT_API_BASE);
+    expect(isDevBase("http://127.0.0.1:9000", true)).toBe(true);
   });
 });
 

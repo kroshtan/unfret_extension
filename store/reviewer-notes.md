@@ -1,10 +1,25 @@
-# Chrome Web Store: test instructions for the reviewer
+# Chrome Web Store and Edge: test instructions for the reviewer
 
-Paste the block below into the dashboard's "Test instructions" field. Microsoft Edge Add-ons takes the same block as
-its "Notes for certification" ([EDGE.md](EDGE.md)). Since 0.14.0 checks are free with no account, so no test key is
-needed.
+Since 0.14.0 checks are free with no account, so no test key is needed.
 
-## Test instructions (paste)
+## Chrome Web Store: Test instructions (paste)
+
+The dashboard's "Test instructions" field takes at most 500 characters; this block is 488. Keep it under 500 when
+it changes.
+
+```
+Free: no account, sign-in or key needed.
+1. Install, click the Unfret icon, then "I agree".
+2. Open https://unfret.net/test-shop (a made-up shop with common tricks) or any Amazon product page.
+3. Click the icon, then "Check this page". After a few seconds of proof of work, a risk level from 0 to 4 with its reasons appears in 10-30 s.
+4. "Quick check (free)" gives a faster result from the page alone.
+Nothing is read or sent until a check is clicked. Privacy: https://unfret.net/privacy
+```
+
+## Edge notes for certification (paste)
+
+Microsoft Edge Add-ons allows more in its "Notes for certification" ([EDGE.md](EDGE.md)), so it takes the longer
+block:
 
 ```
 Unfret is a consumer protection check. When you click its toolbar button, it checks the page you're on (a shop, a

@@ -47,11 +47,11 @@ The API only updates an extension that exists: the first version goes through Pa
    `hello@unfret.net`, mature content not ticked.
 6. **You**: **Privacy**: the page has the Chrome Web Store's sections; copy them from
    [privacy-practices.md](privacy-practices.md): single purpose, one justification per permission (activeTab,
-   scripting, storage, declarativeContent; since 0.14.0 no content scripts), remote code **No, I am not using remote code**, the data usage ticks and the certifications,
+   scripting, storage, declarativeContent; since 0.14.0 no content scripts and no host permissions, optional ones included), remote code **No, I am not using remote code**, the data usage ticks and the certifications,
    and the privacy policy URL `https://unfret.net/privacy`.
 7. **You**: **Store listings** → English → **Edit details**, from [Listing](#listing) below, then **Save draft**.
-8. **You**: **Publish** → **Notes for certification**: paste the block in [reviewer-notes.md](reviewer-notes.md)
-   (no test key since 0.14.0) → **Publish**. Certification
+8. **You**: **Publish** → **Notes for certification**: paste the "Edge notes for certification" block in
+   [reviewer-notes.md](reviewer-notes.md) (no test key since 0.14.0) → **Publish**. Certification
    can take up to seven business days.
 9. **You**, once it is **In the Store**: note the listing URL (the extension's **Overview** page). Adding it to this
    README and to the website's `/extension` page is a later change.
@@ -72,8 +72,8 @@ After the first version exists (it may still be in certification):
    ```
 
 4. **You**: Forgejo secrets (git.kroshtan.com → kroshtan/unfret_extension → Settings → Actions → Secrets):
-   `EDGE_PRODUCT_ID`, `EDGE_CLIENT_ID`, `EDGE_API_KEY`. Optionally `EDGE_CERTIFICATION_NOTES`: the test
-   instructions block from [reviewer-notes.md](reviewer-notes.md) (no test key since 0.14.0); each submission then
+   `EDGE_PRODUCT_ID`, `EDGE_CLIENT_ID`, `EDGE_API_KEY`. Optionally `EDGE_CERTIFICATION_NOTES`: the "Edge
+   notes for certification" block from [reviewer-notes.md](reviewer-notes.md) (no test key since 0.14.0); each submission then
    carries it after the list of changes.
 5. **You**: check it with a dry run: Actions → **Release to the extension stores** → `stores` `edge`, **Dry run**
    ticked. It shows the requests a real run would send, secrets as `<NAME>`, and sends none.

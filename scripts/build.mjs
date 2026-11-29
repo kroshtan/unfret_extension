@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 import { CHANNELS, versionFor } from "./channels.mjs";
-import { apiOrigin, manifest as manifestFor } from "./manifest.mjs";
+import { allowsLocalServer, apiOrigin, manifest as manifestFor } from "./manifest.mjs";
 import { zipDirectory } from "./zip.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,7 +65,10 @@ async function buildFor(browser) {
     minify: !dev,
     sourcemap: dev ? "inline" : false,
     legalComments: "none",
-    define: { __UNFRET_API__: JSON.stringify(apiOrigin(browser)) },
+    define: {
+      __UNFRET_API__: JSON.stringify(apiOrigin(browser)),
+      __UNFRET_LOCAL__: JSON.stringify(allowsLocalServer(browser)),
+    },
     logLevel: "warning",
   });
   for (const file of statics) cpSync(join(root, "src", file), join(out, file), { recursive: true });
