@@ -6,6 +6,7 @@ export declare const DEV_UPDATE_URL: string;
 export declare const LOCAL_PERMISSIONS: string[];
 type Browser = "chrome" | "chrome-selfhosted" | "chrome-dev" | "firefox";
 export declare function apiOrigin(browser: Browser): string;
+export declare function allowsLocalServer(browser: Browser): boolean;
 export declare function manifest(
   browser: Browser,
   options: { version: string; description: string; publicKey?: string },

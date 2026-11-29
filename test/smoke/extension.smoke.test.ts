@@ -3,9 +3,10 @@
  *
  * The shipped build holds no standing access to any shop: it can't read the Amazon page on its own, while the
  * browser applies its declarativeContent icon hint there. Reading a page needs activeTab, which Chromium grants when
- * the user clicks the toolbar button. A headless browser can't click the toolbar, so a second, test-only copy of the
- * build is granted that one site, the access a click gives, to check extraction (compared with the backend's output
- * for the same page) and full analyses: free deep checks with their proof of work, quick checks, and the pause.
+ * the user clicks the toolbar button. A headless browser can't click the toolbar, so a second, test-only copy is
+ * granted that one site, the access a click gives, to check extraction (compared with the backend's output for the
+ * same page) and full analyses: free deep checks with their proof of work, quick checks, and the pause. That copy is
+ * Unfret Dev (dist/chrome-dev), the same code and the one build that can use a local server such as the mock API.
  */
 
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -21,6 +22,8 @@ import { type MockApi, SHARE_DELETE_CODE, SHARE_ID, startMockApi } from "../mock
 
 const root = join(import.meta.dirname, "..", "..");
 const shipped = join(root, "dist", "chrome");
+// Unfret Dev: the same code, the only build that may talk to a local server (the mock API).
+const devBuild = join(root, "dist", "chrome-dev");
 const fixture = (name: string): string => readFileSync(join(root, "test", "fixtures", name), "utf8");
 const AMAZON_URL = "https://www.amazon.com/dp/B0WATCH123";
 
@@ -56,11 +59,11 @@ async function launch(
   return { context, worker };
 }
 
-/** A copy of the build granted the Amazon site: the access a toolbar click (activeTab) gives for that tab. */
+/** A copy of Unfret Dev granted the Amazon site: the access a toolbar click (activeTab) gives for that tab. */
 function grantedCopy(): string {
   const dir = mkdtempSync(join(tmpdir(), "unfret-granted-"));
   temp.push(dir);
-  cpSync(shipped, dir, { recursive: true });
+  cpSync(devBuild, dir, { recursive: true });
   const manifestPath = join(dir, "manifest.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Record<string, unknown>;
   writeFileSync(
@@ -133,6 +136,7 @@ describe("the shipped extension (no host permissions)", () => {
   it("declares no host permissions and no content scripts, and opens no page on install", async () => {
     const manifest = await plain.worker.evaluate(() => chrome.runtime.getManifest());
     expect(manifest).not.toHaveProperty("host_permissions");
+    expect(manifest).not.toHaveProperty("optional_host_permissions");
     expect(manifest).not.toHaveProperty("content_scripts");
     expect(plain.context.pages().map((p) => p.url())).not.toContainEqual(
       expect.stringContaining("unfret.net"),

@@ -34,8 +34,8 @@ no sign-in and no browsing history are stored. (Older versions kept an anonymous
 product pages (Amazon, bol.com, Walmart), so the user knows a check is possible there. The extension never sees those pages:
 the browser applies the rule, and no page access is granted.
 
-**Optional host permissions (http://localhost/\_, http://127.0.0.1/\_)**: Requested only if a developer chooses a
-local server in the extension's settings. Never requested for normal use.
+**Host permissions**: None, not even optional ones (since 0.14.0). The extension never asks for access to a site;
+it reads a page only through activeTab, on the user's click.
 
 **Remote code**: No. All code is in the package; the extension only exchanges JSON with the Unfret API.
 

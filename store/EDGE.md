@@ -47,7 +47,7 @@ The API only updates an extension that exists: the first version goes through Pa
    `hello@unfret.net`, mature content not ticked.
 6. **You**: **Privacy**: the page has the Chrome Web Store's sections; copy them from
    [privacy-practices.md](privacy-practices.md): single purpose, one justification per permission (activeTab,
-   scripting, storage, declarativeContent; since 0.14.0 no content scripts), remote code **No, I am not using remote code**, the data usage ticks and the certifications,
+   scripting, storage, declarativeContent; since 0.14.0 no content scripts and no host permissions, optional ones included), remote code **No, I am not using remote code**, the data usage ticks and the certifications,
    and the privacy policy URL `https://unfret.net/privacy`.
 7. **You**: **Store listings** → English → **Edit details**, from [Listing](#listing) below, then **Save draft**.
 8. **You**: **Publish** → **Notes for certification**: paste the block in [reviewer-notes.md](reviewer-notes.md)
