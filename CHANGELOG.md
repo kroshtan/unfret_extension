@@ -3,6 +3,16 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
+## Unreleased ("Are you the product?", held until after the follow-up release)
+
+- **Sign-up forms and cookie banners in the page facts** (`signup_forms`, `cookie_banner`; `src/extract/signup.ts`,
+  a port of the backend's `facts/signup.py`, kept in step by the parity tests): what each visible sign-up form asks
+  for (by kind, never a value), which fields it requires, its checkboxes as the page ticks them, its privacy, terms
+  or unsubscribe links, the visible text around it and whether it is a pop-up; and the cookie banner's text and
+  buttons. Forms in checkout, billing, delivery, account and login areas, and every form on such a page, are left
+  out; so is anything hidden by its own markup. The backend reads them for free gifts that cost your contact
+  details, marketing boxes ticked for you, pushy sign-ups and cookie banners with no way to refuse.
+
 ## 0.14.0
 
 Free checks for shoppers: no pass, no sign-in, no account. Needs unfret.net on backend 0.16.0 (`minBackendVersion`);

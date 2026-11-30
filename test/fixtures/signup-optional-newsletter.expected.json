@@ -1,0 +1,105 @@
+{
+ "platform": "generic",
+ "url": "https://brackenfold.example/products/oak-lamp",
+ "title": "Oak lamp",
+ "brand": "",
+ "seller": "",
+ "seller_rating": null,
+ "ships_from": "",
+ "price": null,
+ "list_price": null,
+ "currency": "",
+ "date_first_available": null,
+ "rating": null,
+ "rating_count": null,
+ "rating_histogram": {},
+ "reviews": [],
+ "variations": [],
+ "variants": null,
+ "json_ld": [],
+ "script_srcs": [],
+ "meta": {},
+ "markup_names": [
+  "checkout-summary",
+  "account-menu",
+  "workshop-letter",
+  "search",
+  "cookie-consent"
+ ],
+ "external_refs": [],
+ "hidden_text": [],
+ "checkboxes": [
+  {
+   "label": "Email me offers",
+   "name": "",
+   "checked": true
+  },
+  {
+   "label": "Also send me the occasional seconds sale",
+   "name": "seconds",
+   "checked": false
+  }
+ ],
+ "timers": [],
+ "fee_mentions": [],
+ "stock_left": null,
+ "vat_ids": [],
+ "legal_mentions": [],
+ "copyright_lines": [],
+ "policy_links": {},
+ "image_urls": [],
+ "product_ids": {},
+ "payment_methods": [],
+ "payment_offered": [],
+ "phones": [],
+ "emails": [],
+ "addresses": [],
+ "founded_claims": [],
+ "business_name": "",
+ "legal_form": "",
+ "kvk_numbers": [],
+ "licences": [],
+ "certifications": [],
+ "cities_served": [],
+ "internal_links": [
+  {
+   "text": "Cookie settings",
+   "url": "https://brackenfold.example/c"
+  }
+ ],
+ "pricing_terms": [],
+ "promises": [],
+ "testimonials": [],
+ "organization_ld": [],
+ "signup_forms": [
+  {
+   "fields": [
+    "email",
+    "phone"
+   ],
+   "required": [
+    "email"
+   ],
+   "checkboxes": [
+    {
+     "label": "Also send me the occasional seconds sale",
+     "name": "seconds",
+     "checked": false
+    }
+   ],
+   "text": "The workshop letter, four times a year. Also send me the occasional seconds sale Unsubscribe any time. We never share your email with third parties.",
+   "links": [],
+   "popup": false
+  }
+ ],
+ "cookie_banner": {
+  "text": "This site uses cookies. Accept Reject all Cookie settings",
+  "buttons": [
+   "Accept",
+   "Reject all",
+   "Cookie settings"
+  ]
+ },
+ "seller_profile": null,
+ "listing": null
+}

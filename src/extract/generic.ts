@@ -25,6 +25,7 @@ import { extractBusiness, organizations } from "./business.js";
 import { extractServiceProfile, SERVICE_PLATFORMS } from "./services.js";
 import { extractTestimonials } from "./testimonials.js";
 import { extractMarkup } from "./markup.js";
+import { extract as extractSignup } from "./signup.js";
 import { cleanBrand } from "./brand.js";
 import { attr, cut, dedupe, hostname, squash, tagName, text, urljoin } from "./dom.js";
 import { parseCount, parseDate, parseNumber, parseRating } from "./parse.js";
@@ -189,6 +190,7 @@ export function extractFacts(doc: Document, html: string, url = ""): PageFacts {
     facts.json_ld = withoutSeller(facts.json_ld);
   }
   extractBusiness(doc, url, facts);
+  extractSignup(doc, url, facts); // what the page asks of the visitor: sign-up forms, the cookie banner
   if (!PRIVATE_SELLER_PLATFORMS.has(facts.platform)) {
     const orgs = organizations(doc);
     // A provider's profile: the platform's reviews, without names.

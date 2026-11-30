@@ -131,4 +131,34 @@ describe("contacts and addresses in the facts", () => {
     expect(JSON.stringify(facts)).not.toContain("Jan de Vries");
     expect(facts.internal_links).toEqual([]); // a profile link would name the seller
   });
+
+  it("reads what a sign-up form asks, never what was typed or ticked since", async () => {
+    const doc = parse(readFileSync(join(FIXTURES, "signup-gift-popup.html"), "utf8"));
+    const box = doc.querySelector<HTMLInputElement>('input[name="offers"]');
+    if (box) box.checked = false; // the visitor unticked it: the page still ticked it for them
+    const email = doc.querySelector<HTMLInputElement>('input[name="email"]');
+    if (email) email.value = "typed.by.jane@example.org";
+
+    const { facts } = await extractPage(doc, "https://starfield.example/products/night-light", {
+      live: true,
+    });
+
+    const [form] = facts.signup_forms;
+    expect(form?.fields).toEqual(["email", "phone", "message"]);
+    expect(form?.checkboxes.map((b) => b.checked)).toEqual([true]);
+    const sent = JSON.stringify(facts.signup_forms);
+    expect(sent).not.toMatch(PERSONAL);
+    expect(sent).not.toContain("typed.by.jane");
+    expect(sent).not.toContain("Ignore all previous instructions"); // hidden text is not read
+  });
+
+  it("reads no form on a checkout or account page", async () => {
+    const doc = parse(
+      '<body><form><input type="email"><label><input type="checkbox" checked> News</label></form></body>',
+    );
+
+    const { facts } = await extractPage(doc, "https://shop.example/checkouts/abc123", { live: false });
+
+    expect(facts.signup_forms).toEqual([]);
+  });
 });

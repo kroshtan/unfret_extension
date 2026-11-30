@@ -24,6 +24,15 @@ of the page; inside those areas not even the names in the code are read. These r
 when in doubt, the extension strips. Testimonials inside a form, and "member since" in your own account menu, are
 not read. The page itself is not changed.
 
+**What a page asks of you ("Are you the product?").** The extension reads the shop's sign-up forms (a newsletter,
+a "free gift" or "10% off" pop-up) that sit outside checkout, billing, delivery, account and login areas: which kinds
+of details each one asks for (an e-mail address, a phone number, card details, …), whether it marks them as
+required, its checkboxes as the shop ticked them, links to a privacy policy or terms, and the visible text the shop
+wrote around the form (headings, small print, button labels). **Never what you typed or ticked:** no field's value,
+no text area, no list you picked from, and a checkbox as the page set it, not as you may have changed it. On a
+checkout, basket, account or login page no form is read at all. It also reads the text and the buttons of the
+page's cookie banner. Hidden parts of a form are not read.
+
 On a private seller's ad (Marktplaats, 2dehands, Vinted, Craigslist, Facebook Marketplace, or a private seller on
 eBay) it also reads the ad's own text, the item details (price, condition, category, delivery, location) and what the
 platform shows about the seller's account: since when, ratings, badges, other ads, reply time. **The seller's name is

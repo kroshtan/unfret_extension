@@ -123,6 +123,26 @@ export interface Checkbox {
   checked: boolean;
 }
 
+/** What a sign-up form asks for, from each field's markup and label (never its value). */
+export type FieldKind =
+  "email" | "phone" | "name" | "birthdate" | "address" | "card" | "id" | "password" | "message" | "other";
+
+/** A visible form that asks for contact, card or ID details: what it asks and what the shop wrote around it. */
+export interface SignupForm {
+  fields: FieldKind[];
+  required: FieldKind[];
+  checkboxes: Checkbox[];
+  text: string;
+  links: ("privacy" | "terms" | "unsubscribe")[];
+  popup: boolean;
+}
+
+/** The page's visible cookie banner: its text and the choices it offers. */
+export interface CookieBanner {
+  text: string;
+  buttons: string[];
+}
+
 /** What a variant picker's dimension varies, from its name in any language (`extract/variants.ts`). */
 export type VariantKind =
   "size" | "colour" | "count" | "pattern" | "material" | "flavour" | "style" | "other";
@@ -220,6 +240,8 @@ export interface PageFacts {
   promises: string[];
   testimonials: Testimonial[];
   organization_ld: Record<string, unknown>[];
+  signup_forms: SignupForm[];
+  cookie_banner: CookieBanner | null;
   seller_profile: SellerProfile | null;
   listing: ListingDetails | null;
 }
@@ -276,6 +298,8 @@ export function emptyFacts(url = ""): PageFacts {
     promises: [],
     testimonials: [],
     organization_ld: [],
+    signup_forms: [],
+    cookie_banner: null,
     seller_profile: null,
     listing: null,
   };
