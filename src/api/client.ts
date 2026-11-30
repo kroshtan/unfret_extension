@@ -188,8 +188,8 @@ export interface Risk {
   because: RiskReason[];
   /** Lower-level problems together moved the level up: which ones, in words. */
   combined?: string | null;
-  /** Protection raised or lowered it. */
-  modifier?: { direction: "raised" | "lowered"; type: string; text: string } | null;
+  /** Protection raised or lowered it (a shared result's has no `type`). */
+  modifier?: { direction: "raised" | "lowered"; type?: string; text: string } | null;
   /** One line: "Level 4 because: …". */
   explanation: string;
   source?: string;
@@ -299,6 +299,8 @@ export interface SharePreview {
   headline: string;
   result: {
     verdict?: ResultCard & {
+      /** The risk level in public wording (no `combined` or `source`); absent from an older server's preview. */
+      risk?: Risk | null;
       band?: ShareBand;
       label?: string;
       symbol?: string;

@@ -3,6 +3,19 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
+## Unreleased
+
+- **A check belongs to the page it was started on.** Leaving the page (a new address in the same tab) or closing the
+  tab stops a check that is still running: its proof of work stops using the processor, its stream is cancelled,
+  and its result no longer shows on the new page's badge or popup. A check of the new page starts at once instead of
+  being ignored while the old one ran.
+- **A page the browser won't let Unfret read** (its PDF viewer, an error page) says so, instead of "Couldn't reach
+  Unfret". Nothing is sent for it.
+- The share preview shows the risk level, as the shared page does, instead of the older band wording.
+- The pause of free deep checks ends at 00:00 UTC in the popup too: a result shown again after that no longer brings
+  it back (the price list says whether it still holds).
+- The README lists Walmart with the marketplaces where the toolbar icon gets its marker, as the code does.
+
 ## 0.14.1 (2026-11-30)
 
 - **A level with nothing to name shows the headline.** Backend 0.16.2 no longer explains a level with the vague
