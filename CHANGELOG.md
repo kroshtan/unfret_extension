@@ -3,6 +3,21 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
+## Unreleased
+
+- **A level with nothing to name shows the headline.** Backend 0.16.2 no longer explains a level with the vague
+  "Level 1 because: small signs": it names the findings (or the scorer's signs) the level rests on, or sends no
+  explanation. The popup then shows the verdict's headline instead of an empty line.
+- The fallback reason for a result without any (an older server) reads "Scored lower than most pages", the
+  catalogue's words, not "Several small signals".
+- **`PRIVACY.md` is a short, current notice** (free, no account, what a check sends, the contributor key, what is
+  kept in the browser, the deletion of an older version's pass and wallet data) that links to
+  <https://unfret.net/privacy> as the authoritative version; no draft wording or version history.
+- The store screenshots no longer carry pass or balance fields: `screenshots-capture.mjs` drops only the tokens, and
+  the results show backend 0.16.2's card (no "Deep checks are free.", explanations that name their findings).
+- Nothing else changes in the extension for 0.16.2's card fixes (no "Deep checks are free." under a result, the
+  checklist's marks following the level): the server sends the card that way.
+
 ## 0.14.0
 
 Free checks for shoppers: no pass, no sign-in, no account. Needs unfret.net on backend 0.16.0 (`minBackendVersion`);
