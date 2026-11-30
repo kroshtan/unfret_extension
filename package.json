@@ -1,6 +1,6 @@
 {
   "name": "unfret-extension",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "minBackendVersion": "0.16.0",
   "description": "Check a shop, ad or product before you pay. Free, no account: one risk level from 0 to 4, and the reasons why.",
   "private": true,
