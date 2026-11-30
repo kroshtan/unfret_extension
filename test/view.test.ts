@@ -586,6 +586,35 @@ describe("share preview", () => {
     expect(root.querySelector("details li")?.textContent).toBe("Steep discount"); // labels only, no evidence
     expect(root.textContent).not.toMatch(/\b18\b|score/iu);
   });
+
+  it("shows the risk level, as the public page does", () => {
+    const root = document.createElement("div");
+    const verdict = SHARE_PREVIEW.result.verdict;
+    renderSharePreview(
+      root,
+      {
+        ...SHARE_PREVIEW,
+        result: {
+          ...SHARE_PREVIEW.result,
+          verdict: {
+            ...verdict,
+            risk: {
+              level: 4,
+              key: "may_not_arrive",
+              label: "May not arrive, or may not be safe",
+              because: [{ type: "review_count", level: 4, title: "Suspicious number of reviews" }],
+              explanation: "Level 4 because: suspicious number of reviews.",
+            },
+          },
+        },
+      },
+      API,
+    );
+    expect(root.querySelector(".verdict .label")?.textContent).toBe("May not arrive, or may not be safe");
+    expect(root.querySelector(".verdict")?.getAttribute("data-level")).toBe("4");
+    expect(root.textContent).toContain("Risk level 4 of 4");
+    expect(root.textContent).not.toContain("Serious concerns");
+  });
 });
 
 describe("English only", () => {

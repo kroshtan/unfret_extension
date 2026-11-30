@@ -24,7 +24,7 @@ import { consentGiven, forgetOldAccount, loadSettings } from "../shared/settings
 import { cleanLabel, reportable, reportError } from "../shared/report.js";
 import { createShare, previewShare, shareRequest } from "../shared/share.js";
 import { isAnalysable } from "../shared/sites.js";
-import { CONSENT_HINT, DEEP_UNAVAILABLE, FREE_PAUSED_QUICK } from "../shared/text.js";
+import { CONSENT_HINT, DEEP_UNAVAILABLE, FREE_PAUSED_QUICK, UNREADABLE } from "../shared/text.js";
 import { checkedUrl } from "../shared/urls.js";
 import { badgeFor } from "./badge.js";
 import { checkFailed } from "./failure.js";
@@ -63,7 +63,7 @@ async function stateOf(tabId: number): Promise<TabState> {
   return { status: "idle" };
 }
 
-function setState(tabId: number, state: TabState): void {
+function setTabState(tabId: number, state: TabState): void {
   states.set(tabId, state);
   persist(tabId, state);
   const update: BackgroundUpdate = { type: "state", tabId, state };
@@ -82,16 +82,19 @@ function setState(tabId: number, state: TabState): void {
 }
 
 // ── Navigation: a result belongs to the page it was made for ────────────────
-// (No tab URL needed, and none is available without host access: any navigation clears the tab's result.)
+// (No tab URL needed, and none is available without host access: any navigation clears the tab's result.) A check
+// still running for the page that was left stops (its proof of work, its stream): its result would be the old page's.
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
   if (changeInfo.status !== "loading") return;
+  stopAnalysis(tabId);
   states.delete(tabId);
   persist(tabId, undefined);
   void chrome.action.setBadgeText({ tabId, text: "" });
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {
+  stopAnalysis(tabId);
   states.delete(tabId);
   persist(tabId, undefined);
   watchers.delete(tabId);
@@ -99,18 +102,25 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 
 // ── Analysis ─────────────────────────────────────────────────────────────────
 
-/** Tabs with an analysis starting or running; checked and set synchronously, before any await. */
-const inFlight = new Set<number>();
+/** The analysis starting or running per tab; checked and set synchronously, before any await. */
+const running = new Map<number, AbortController>();
+
+/** Stop a tab's analysis: it sets no state from now on, and a new check of the tab can start at once. */
+function stopAnalysis(tabId: number): void {
+  running.get(tabId)?.abort();
+  running.delete(tabId);
+}
 
 async function analyse(tabId: number, tier?: "quick"): Promise<void> {
   // Two "analyze" messages in quick succession (a double click, two popups) used to both pass a status check
   // that only changed after `await loadSettings()`, and both were charged.
-  if (inFlight.has(tabId)) return;
-  inFlight.add(tabId);
+  if (running.has(tabId)) return;
+  const run = new AbortController();
+  running.set(tabId, run);
   try {
-    await runAnalysis(tabId, tier);
+    await runAnalysis(tabId, run.signal, tier);
   } finally {
-    inFlight.delete(tabId);
+    if (running.get(tabId) === run) running.delete(tabId);
   }
 }
 
@@ -151,10 +161,11 @@ function keepAlive(): void {
  */
 type Proof = NonNullable<AnalyzeBody["proof_of_work"]>;
 
-async function proofOfWork(api: UnfretApi): Promise<Proof | Fallback> {
+async function proofOfWork(api: UnfretApi, signal: AbortSignal): Promise<Proof | Fallback> {
   const challenge = await api.challenge();
   if (challenge.paused) return { note: FREE_PAUSED_QUICK, pause: pauseOf(challenge.pause) };
-  const solution = await solve(challenge.challenge, challenge.bits, { onSlice: keepAlive });
+  if (signal.aborted) throw new PowAborted();
+  const solution = await solve(challenge.challenge, challenge.bits, { signal, onSlice: keepAlive });
   return { challenge: challenge.challenge, solution };
 }
 
@@ -162,19 +173,27 @@ function isFallback(value: Proof | Fallback): value is Fallback {
   return "note" in value;
 }
 
-async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
+/**
+ * One check of a tab. `signal` is aborted when the tab navigates or closes: from then on the check shows nothing (the
+ * tab's state belongs to the new page), and its proof of work and stream stop.
+ */
+async function runAnalysis(tabId: number, signal: AbortSignal, tier?: "quick"): Promise<void> {
   const current = states.get(tabId);
   if (current?.status === "extracting" || current?.status === "preparing" || current?.status === "analysing")
     return;
+  // A check of a page the tab has left shows nothing.
+  const show = (state: TabState): void => {
+    if (!signal.aborted) setTabState(tabId, state);
+  };
   const { apiBase } = await loadSettings();
   if (!(await consentGiven())) {
     // Nothing leaves the browser before the consent screen was accepted, whoever asks.
-    setState(tabId, { status: "error", message: CONSENT_HINT });
+    show({ status: "error", message: CONSENT_HINT });
     return;
   }
   const tab = await chrome.tabs.get(tabId);
   if (!isAnalysable(tab.url, apiBase)) {
-    setState(tabId, {
+    show({
       status: "error",
       // No URL means no access yet: activeTab is granted by clicking the toolbar button on that page.
       message: tab.url
@@ -183,10 +202,19 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
     });
     return;
   }
-  setState(tabId, { status: "extracting" });
+  show({ status: "extracting" });
+  let extraction: Awaited<ReturnType<typeof extractFromTab>>;
+  try {
+    extraction = await extractFromTab(tabId);
+  } catch {
+    // The browser didn't let the extractor run or read the page (its PDF viewer, an error page): nothing was sent,
+    // so it isn't a connection problem.
+    show({ status: "error", message: UNREADABLE });
+    return;
+  }
   let quick = tier === "quick";
   try {
-    const { facts, text } = await extractFromTab(tabId);
+    const { facts, text } = extraction;
     const api = new UnfretApi(apiBase);
     const upload = text.slice(0, MAX_UPLOAD_TEXT_CHARS);
     // The address as extract-entry cleaned it; once more here, so nothing about the visitor in it reaches the server.
@@ -201,13 +229,14 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
     let fallback: Fallback | undefined;
     let retried = false;
     for (;;) {
+      if (signal.aborted) return;
       // What the result keeps (and a report sends back): the page as analysed, without the proof of work.
       const body: AnalyzeBody = quick ? { ...page, tier: "quick" } : page;
       try {
         let sent = body;
         if (!quick) {
-          setState(tabId, { status: "preparing" });
-          const proof = await proofOfWork(api);
+          show({ status: "preparing" });
+          const proof = await proofOfWork(api, signal);
           if (isFallback(proof)) {
             fallback = proof;
             quick = true;
@@ -220,14 +249,14 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
           findings: [],
           steps: [],
         };
-        setState(tabId, state);
-        for await (const event of api.analyze(sent)) {
+        show(state);
+        for await (const event of api.analyze(sent, signal)) {
           if (event.kind === "page_type") state = { ...state, pageType: event.pageType };
           else if (event.kind === "step") state = { ...state, steps: [...(state.steps ?? []), event.skill] };
           else if (event.kind === "finding")
             state = { ...state, findings: [...state.findings, event.finding] };
           else {
-            setState(tabId, {
+            show({
               ...state,
               status: "done",
               result: event.result,
@@ -237,7 +266,7 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
             });
             return;
           }
-          setState(tabId, state);
+          show(state);
         }
         return;
       } catch (error) {
@@ -252,8 +281,8 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
       }
     }
   } catch (error) {
-    if (error instanceof PowAborted) return;
-    setState(tabId, checkFailed(error, quick));
+    if (error instanceof PowAborted || signal.aborted) return;
+    show(checkFailed(error, quick));
   }
 }
 
@@ -266,7 +295,7 @@ type DoneState = Extract<TabState, { status: "done" }>;
 function updateDone(tabId: number, result: DoneState["result"], change: Partial<DoneState>): void {
   const now = states.get(tabId);
   if (now?.status !== "done" || now.result !== result) return;
-  setState(tabId, { ...now, ...change });
+  setTabState(tabId, { ...now, ...change });
 }
 
 // ── "Wrong result?" ────────────────────────────────────────────────────────
@@ -343,7 +372,7 @@ async function shareCancel(tabId: number): Promise<void> {
   if (!state?.share || state.share.status === "sharing" || state.share.status === "shared") return;
   const rest: DoneState = { ...state };
   delete rest.share;
-  setState(tabId, rest);
+  setTabState(tabId, rest);
 }
 
 chrome.runtime.onConnect.addListener((port) => {

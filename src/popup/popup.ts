@@ -63,7 +63,7 @@ let busy = false;
 let resultShown = false;
 let port: chrome.runtime.Port | undefined;
 let consented = false;
-/** Free deep checks are paused this month (the server's price list or the last check said so). */
+/** Free deep checks are paused today, until 00:00 UTC (the server's price list or a check that just ended said so). */
 let paused: Pause | undefined;
 
 /** The consent screen: shown until accepted, and from "About & privacy" any time after. */
@@ -178,7 +178,9 @@ function render(state: TabState): void {
   show("progress", busy);
   show("result", state.status === "done");
   show("error", state.status === "error");
-  if (state.status === "done" && state.pause) paused = state.pause;
+  // Only a check that just ended here says the pause is on now; a result shown again later (another update, the
+  // popup reopened) may be from before 00:00 UTC, when the pause ended: the price list says whether it still holds.
+  if (state.status === "done" && state.pause && wasBusy) paused = state.pause;
   renderCheck();
   if (busy) {
     el("progress-status").textContent = PROGRESS[state.status] ?? "";

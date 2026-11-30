@@ -25,8 +25,12 @@ export const BAND_SYMBOL: Record<Band, string> = {
 
 /** The result's overall risk level, when the server sent a valid one (and the page could be assessed). */
 export function riskOf(result: Pick<AnalysisResult, "score" | "verdict">): Risk | null {
-  const risk = result.verdict?.risk;
-  if (result.score < 0 || !risk) return null;
+  return result.score < 0 ? null : validRisk(result.verdict?.risk);
+}
+
+/** A risk level the popup can show (0–4), or null: a result's, or a shared result's (which has no score). */
+export function validRisk(risk: Risk | null | undefined): Risk | null {
+  if (!risk) return null;
   return Number.isInteger(risk.level) && risk.level >= 0 && risk.level <= 4 ? risk : null;
 }
 

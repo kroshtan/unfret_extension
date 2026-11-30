@@ -76,8 +76,8 @@ toolbar click ─► popup ─► background ─► inject extract.js into the t
   says free checks run on donations, with a "Support Unfret" link to `/donate`, and the main button is the quick
   check; a deep check that can't be offered right now (503) becomes a quick check too, saying why. The extension
   has no standing access to any website: it reads a page only through `activeTab`, which the browser grants for that
-  one tab when you click the toolbar button. On supported marketplace product pages (Amazon, all countries; bol.com)
-  the toolbar icon gets a small amber marker; in Chromium the browser sets it itself from the page address
+  one tab when you click the toolbar button. On supported marketplace product pages (Amazon, all countries; bol.com;
+  Walmart) the toolbar icon gets a small amber marker; in Chromium the browser sets it itself from the page address
   (`declarativeContent`), without the extension seeing the page.
 - **Unfret's own site isn't checked**, nor browser and store pages, except the **test shop** (`/test-shop` on the
   API base: a made-up store with every trick Unfret catches, for demos and trying the extension out).

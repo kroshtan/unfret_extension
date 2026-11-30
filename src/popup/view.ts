@@ -10,7 +10,7 @@ import type {
   SharePreview,
   VerdictReason,
 } from "../api/client.js";
-import { BAND_SYMBOL, bandOf, LEVEL_SYMBOL, LEVEL_TONE, riskOf } from "../shared/bands.js";
+import { BAND_SYMBOL, bandOf, LEVEL_SYMBOL, LEVEL_TONE, riskOf, validRisk } from "../shared/bands.js";
 import { QUICK_NOTE } from "../shared/text.js";
 
 // ── Progress ──────────────────────────────────────────────────────────────────
@@ -570,6 +570,8 @@ export function renderSharePreview(root: HTMLElement, preview: SharePreview, api
       flags: assessment?.flags ?? [],
       confidence: assessment?.confidence,
       modelVersion: assessment?.model_version,
+      // The public page shows the risk level: the preview says the same.
+      risk: validRisk(verdict?.risk),
     },
     apiOrigin,
   );

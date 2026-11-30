@@ -1,6 +1,8 @@
 /** Wording used in more than one place (the extension is in English). */
 
 export const OFFLINE = "Couldn't reach Unfret. Check your connection.";
+/** The browser didn't let the extension read the page (a PDF, an error page, a page still loading): nothing was sent. */
+export const UNREADABLE = "Unfret can't read this page. Reload it and try again, or check another page.";
 /**
  * Free deep checks are paused (the spend ceiling, paced per day): the client's own words for
  * `free_checks_run_on_donations`. The pause always lasts until the next day.
