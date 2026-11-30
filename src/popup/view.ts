@@ -239,13 +239,13 @@ const BAND_LABEL: Record<Band, string> = {
 };
 
 /**
- * Every verdict below "Looks fine" names at least one reason. The server always sends one (its catalogue's "Several
- * small signals" when nothing else fired); a result without any (an older server's, sent without a verdict) gets the
- * same words here, so "Worth a look" or "Think twice" is never shown on its own.
+ * Every verdict below "Looks fine" names at least one reason. The server always sends one (the scorer's small signs by
+ * name, or "Scored lower than most pages" when nothing else fired); a result without any (an older server's, sent
+ * without a verdict) gets the catalogue's words here, so "Worth a look" or "Think twice" is never shown on its own.
  */
 const OVERALL_REASON = {
-  title: "Several small signals",
-  detail: "No single big problem, but several smaller signals together lowered the score.",
+  title: "Scored lower than most pages",
+  detail: "Nothing on the page stands out by itself, but taken together it scored lower than most.",
   severity: "low",
 } as const;
 
@@ -379,7 +379,8 @@ function verdictNodes(view: VerdictView, apiOrigin: string | undefined): { nodes
   if (risk && risk.level > 0) words.append(element("span", "level", `Risk level ${String(risk.level)} of 4`));
   head.append(symbol, words);
   // With a level: its one-line explanation, and what moved it (smaller problems that add up, protection).
-  const nodes: Node[] = [head, element("p", "headline", risk ? risk.explanation : view.headline)];
+  // A level with nothing to name has no explanation (backend 0.16.2): the headline says what the page is then.
+  const nodes: Node[] = [head, element("p", "headline", risk?.explanation || view.headline)];
   if (risk?.combined) nodes.push(element("p", "risk-step", `Moved up: ${risk.combined}.`));
   if (risk?.modifier?.text) nodes.push(element("p", "risk-step", risk.modifier.text));
   const card = view.card ?? {};
