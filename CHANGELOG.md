@@ -3,7 +3,7 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
-## Unreleased
+## 0.14.1 (2026-11-30)
 
 - **A level with nothing to name shows the headline.** Backend 0.16.2 no longer explains a level with the vague
   "Level 1 because: small signs": it names the findings (or the scorer's signs) the level rests on, or sends no
