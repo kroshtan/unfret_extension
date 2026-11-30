@@ -24,7 +24,8 @@ backend's changelog, which lists each one published at `/extension`.)
   browser, and sent with a deep check as plain on/off flags (`values`). The result card then shows each topic's
   sourced, dated facts ("Your topics") and a line for a topic with none; a fact can raise the risk level one step,
   never above 2, which the level's explanation says; such a level shows its own label ("Level 2 · Raised for
-  Environment", from `risk.raised_by`) instead of the level's usual name. "Wrong result?" never sends the topics. Needs a backend with
+  Environment", from `risk.raised_by`) instead of the level's usual name. Sharing such a result shows the raise and
+  its reason in the preview before anything goes public, as the shared page will (Floris, 2026-11-30). "Wrong result?" never sends the topics. Needs a backend with
   the values checks (an older one ignores the flags).
 
 ## 0.14.0

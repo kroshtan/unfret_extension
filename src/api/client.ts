@@ -338,6 +338,8 @@ export interface SharePreview {
         source?: string | null;
       }[];
       positives?: { title: string; detail: string; source?: string | null }[];
+      /** The level as the shared page shows it (a values topic's raise and its reason included). */
+      risk?: Risk | null;
     };
     /** Flags with their labels only (evidence is always empty on a shared page). */
     assessment?: { flags?: SharedFlag[]; confidence?: number; model_version?: string };

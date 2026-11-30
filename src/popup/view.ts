@@ -611,6 +611,8 @@ export function renderSharePreview(root: HTMLElement, preview: SharePreview, api
       flags: assessment?.flags ?? [],
       confidence: assessment?.confidence,
       modelVersion: assessment?.model_version,
+      // The level exactly as the shared page will show it, a values topic's raise and its reason included.
+      risk: verdict?.risk ?? null,
     },
     apiOrigin,
   );

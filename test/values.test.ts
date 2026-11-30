@@ -116,3 +116,19 @@ describe("Extra topics", () => {
     expect(valuesNodes({ topics: [], findings: [] })).toEqual([]);
   });
 });
+
+describe("a shared result raised by a topic", () => {
+  it("shows the raise and its reason in the preview, before anything goes public", async () => {
+    const { renderSharePreview } = await import("../src/popup/view.js");
+    const { SHARE_PREVIEW } = await import("./mock-server.js");
+    const risk = RAISED.verdict?.risk ?? null;
+    const preview = {
+      ...SHARE_PREVIEW,
+      result: { ...SHARE_PREVIEW.result, verdict: { ...SHARE_PREVIEW.result.verdict, risk } },
+    };
+    const root = document.createElement("div");
+    renderSharePreview(root, preview);
+    expect(root.querySelector(".label")?.textContent).toBe("Level 2 · Raised for Environment");
+    expect(root.querySelector(".headline")?.textContent).toContain("Raised to 2 because Environment is on");
+  });
+});
