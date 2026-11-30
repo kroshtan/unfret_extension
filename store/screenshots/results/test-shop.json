@@ -58,7 +58,6 @@
       "model_version": "v1-20261118-113117-C",
       "risk_score": 1
     },
-    "charge_note": "Deep checks are free.",
     "charged": false,
     "explanation": "This new web shop hides text and uses fake countdowns to trick shoppers.",
     "free_check": true,
@@ -293,7 +292,7 @@
             "type": "permanent_sale"
           }
         ],
-        "explanation": "Level 4 because: Brand-new web shop + Hidden text to fool checks + New, short registration + Title full of search terms.",
+        "explanation": "Level 4 because: brand-new web shop, hidden text to fool checks and 21 more.",
         "key": "wont_arrive",
         "label": "May not arrive, or may not be safe",
         "level": 4,

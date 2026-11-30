@@ -80,13 +80,7 @@ try {
       continue;
     }
     // Only what the popup shows: no tokens (the screenshots stage their own).
-    const dropped = new Set([
-      "share_token",
-      "report_token",
-      "label_token",
-      "balance_usd_micros",
-      "balance_lamports",
-    ]);
+    const dropped = new Set(["share_token", "report_token", "label_token"]);
     const result = Object.fromEntries(Object.entries(state.result).filter(([key]) => !dropped.has(key)));
     const file = join(out, `${page.name}.json`);
     const kept = { url: page.url, checked: new Date().toISOString().slice(0, 10), result };

@@ -150,7 +150,7 @@ describe("result view", () => {
     expect(root.querySelector(".headline")?.textContent).toBe("Several warning signs.");
     // A verdict below "Looks fine" always names a reason, even when the result has none.
     expect([...root.querySelectorAll(".reasons strong")].map((s) => s.textContent)).toEqual([
-      "Several small signals",
+      "Scored lower than most pages",
     ]);
   });
 
@@ -166,7 +166,7 @@ describe("result view", () => {
       });
       expect(root.querySelector(".verdict .label")?.textContent).toBe(label);
       expect([...root.querySelectorAll(".reasons strong")].map((s) => s.textContent)).toEqual([
-        "Several small signals",
+        "Scored lower than most pages",
       ]);
     }
     const fine = rendered({
@@ -694,6 +694,23 @@ describe("the risk level", () => {
     expect(more?.querySelector("li strong")?.textContent).toBe("Fake countdown Level 1");
     expect(more?.querySelector("li .source")?.textContent).toBe("Source: The page");
     expect([...root.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(["Why", "What looks good"]);
+  });
+
+  it("a level with nothing to name (no explanation): the headline, never an empty line", () => {
+    // Backend 0.16.2 drops the vague "Level 1 because: small signs" and sends no explanation when nothing can be named.
+    const root = document.createElement("div");
+    const bare = structuredClone(RISK_RESULT);
+    if (!bare.verdict?.risk) throw new Error("no risk");
+    bare.verdict.headline = "A brand and seller we don't know.";
+    bare.verdict.risk = {
+      level: 1,
+      key: "manipulation",
+      label: "Pressure and tricks",
+      because: [],
+      explanation: "",
+    };
+    renderResult(root, bare);
+    expect(root.querySelector(".headline")?.textContent).toBe("A brand and seller we don't know.");
   });
 
   it("level 0: no concerns found, what looks good first, no level line", () => {
