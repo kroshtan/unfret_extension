@@ -194,6 +194,8 @@ export interface Risk {
   explanation: string;
   source?: string;
   confidence?: number | null;
+  /** The optional values topics that raised the level: then `label` is its own ("Level 2 · Raised for Environment"). */
+  raised_by?: ("environment" | "human_rights")[] | null;
 }
 
 /** One sourced, dated fact for an optional values topic. */

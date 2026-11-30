@@ -412,7 +412,10 @@ function verdictNodes(view: VerdictView, apiOrigin: string | undefined): { nodes
   label.setAttribute("aria-level", "2");
   const words = element("div", "verdict-text");
   words.append(label);
-  if (risk && risk.level > 0) words.append(element("span", "level", `Risk level ${String(risk.level)} of 4`));
+  // A level a values topic raised has its own label, which already names the level.
+  if (risk && risk.level > 0 && !risk.raised_by?.length) {
+    words.append(element("span", "level", `Risk level ${String(risk.level)} of 4`));
+  }
   head.append(symbol, words);
   // With a level: its one-line explanation, and what moved it (smaller problems that add up, protection).
   // A level with nothing to name has no explanation (backend 0.16.2): the headline says what the page is then.

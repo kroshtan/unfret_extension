@@ -35,7 +35,8 @@ const RAISED: AnalysisResult = {
     risk: {
       level: 2,
       key: "overpaying",
-      label: "May cost more than it's worth",
+      label: "Level 2 · Raised for Environment",
+      raised_by: ["environment"],
       because: [{ type: "countdown", level: 1, title: "Fake countdown" }],
       explanation:
         "Level 1 because: Fake countdown. Raised to 2 because Environment is on: The EU energy label for this model (Lumo Widgets LW-100) is G on a scale of A–G.",
@@ -104,6 +105,9 @@ describe("Extra topics", () => {
     );
     expect(section?.textContent).toContain("Human rights & ethics: no public data found for this product.");
     expect(root.querySelector(".headline")?.textContent).toContain("Raised to 2 because Environment is on");
+    // Its own label, as the server wrote it, without a second "Risk level 2 of 4".
+    expect(root.querySelector(".label")?.textContent).toBe("Level 2 · Raised for Environment");
+    expect(root.querySelector(".level")).toBeNull();
     expect(root.textContent).not.toMatch(/scam|fraud|unethical/i);
   });
 
