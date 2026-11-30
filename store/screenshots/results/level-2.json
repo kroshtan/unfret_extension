@@ -14,7 +14,6 @@
     "charged": false,
     "tier": "deep",
     "free_check": true,
-    "charge_note": "Deep checks are free.",
     "label_token": "store-screenshots",
     "verdict": {
       "band": "concerns",
@@ -57,7 +56,7 @@
         ],
         "combined": null,
         "modifier": null,
-        "explanation": "Level 2 because: Same photo under other brand names + Generic product + Dropshipping + Long delivery time.",
+        "explanation": "Level 2 because: same photo under other brand names, generic product and 3 more.",
         "source": "classifier",
         "confidence": 0.84
       },
