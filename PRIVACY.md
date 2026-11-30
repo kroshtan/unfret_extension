@@ -49,6 +49,9 @@ Only to the Unfret API (`unfret.net`, hosted in the EU), when you click "Check t
 - for a **deep check** ("Check this page", free), the answer to a small computing puzzle the extension first fetches
   from `unfret.net` and solves in your browser (a proof of work: a few seconds of computing that keeps bots from
   using up the free checks). It says nothing about you;
+- for a **deep check** with **Extra topics** on (off unless you turn them on in the settings: Environment, Human
+  rights & ethics), which of the two are on, as plain on/off flags. Unfret uses them for that one answer and keeps
+  them nowhere, not with the result, a report or anything else;
 - for a **quick check** (free, "Quick check (free)" under the main button, and the main button itself while free deep
   checks are paused), the same page data, marked as a quick check: Unfret then reads only the page itself, by its
   rules.
@@ -85,7 +88,7 @@ trackers, no third parties.
 
 ## What is stored
 
-In your browser (`storage.local`): your consent, your settings and, only if you turned on **Count my reports**, your
+In your browser (`storage.local`): your consent, your settings (including which Extra topics are on) and, only if you turned on **Count my reports**, your
 contributor key. Nothing about an account: versions before 0.14.0
 kept an Unfret pass (with its backup code) or a wallet sign-in, and a note in `storage.sync` that this browser had its
 free checks; the extension deletes all of that when it updates, starts or opens, and never sends it again.

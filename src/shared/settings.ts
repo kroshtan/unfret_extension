@@ -1,6 +1,6 @@
 /**
- * The only things the extension stores: the API base URL and which version of the consent screen was accepted. No
- * account, no pass, no browsing data, no analysis results, no history.
+ * The only things the extension stores: the API base URL, which version of the consent screen was accepted and which
+ * optional values topics are on. No account, no pass, no browsing data, no analysis results, no history.
  */
 
 // Set by the build: the dev deployment for "Unfret Dev", production for everything else (and in tests).
@@ -84,4 +84,26 @@ export async function consentGiven(): Promise<boolean> {
 
 export async function giveConsent(): Promise<void> {
   await chrome.storage.local.set({ consent: { version: CONSENT_VERSION } });
+}
+
+/**
+ * The optional values topics a deep check covers besides consumer protection: Environment, and Human rights & ethics.
+ * Off by default; stored only in this browser and sent with a deep check as plain on/off flags.
+ */
+export type ValuesTopic = "environment" | "human_rights";
+export const VALUES_TOPICS: readonly ValuesTopic[] = ["environment", "human_rights"];
+
+/** The topics that are on, in a fixed order (anything else stored is ignored). */
+export async function loadValues(): Promise<ValuesTopic[]> {
+  try {
+    const stored = await chrome.storage.local.get<{ values?: unknown }>("values");
+    const on = Array.isArray(stored.values) ? stored.values : [];
+    return VALUES_TOPICS.filter((t) => on.includes(t));
+  } catch {
+    return [];
+  }
+}
+
+export async function saveValues(topics: readonly ValuesTopic[]): Promise<void> {
+  await chrome.storage.local.set({ values: VALUES_TOPICS.filter((t) => topics.includes(t)) });
 }

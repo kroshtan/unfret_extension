@@ -196,6 +196,29 @@ export interface Risk {
   confidence?: number | null;
 }
 
+/** One sourced, dated fact for an optional values topic. */
+export interface ValueFinding {
+  topic: "environment" | "human_rights";
+  area: string;
+  type: string;
+  /** raises: may raise the level (one step, never above 2); positive: shown, never lowers it; note: shown only. */
+  effect: "raises" | "positive" | "note";
+  text: string;
+  source: string;
+  source_url?: string | null;
+  date?: string;
+}
+
+/** The optional values topics of a deep check that had any on. */
+export interface Values {
+  topics: ("environment" | "human_rights")[];
+  findings: ValueFinding[];
+  /** One line per topic that's on without a finding: "Environment: no public data found for this product." */
+  not_found?: string[];
+  /** Set when a topic raised the level: its text ends the risk's explanation too. */
+  raised?: { topic: string; type: string; from_level: number; to_level: number; text: string } | null;
+}
+
 /** The shopper-facing verdict, as the server wrote it (shown as it comes, whatever its language). */
 export interface Verdict extends ResultCard {
   /** Deprecated: the client renders `risk`. Kept for an older server's result. */
@@ -207,6 +230,8 @@ export interface Verdict extends ResultCard {
   reasons: VerdictReason[];
   positives: VerdictPositive[];
   language?: string;
+  /** The optional values topics that were on; absent when none was (or from an older server). */
+  values?: Values | null;
 }
 
 export interface AnalysisResult {
@@ -344,6 +369,8 @@ export interface AnalyzeBody {
   flags?: string[];
   /** A free deep check's solved challenge (never part of what a report or a share sends back). */
   proof_of_work?: { challenge: string; solution: string };
+  /** The optional values topics that are on (deep checks; never part of what a report sends back). */
+  values?: ("environment" | "human_rights")[];
 }
 
 export type StreamEvent =
@@ -458,6 +485,7 @@ export class UnfretApi {
   ): Promise<LabelResponse> {
     const request: AnalyzeBody = { ...body };
     delete request.proof_of_work;
+    delete request.values;
     return this.post<LabelResponse>("/v1/labels", {
       label_token: result.label_token,
       request,

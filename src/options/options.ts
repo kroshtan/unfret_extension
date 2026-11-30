@@ -9,8 +9,11 @@ import {
   loadSettings,
   LOCAL_SERVER_ALLOWED,
   normaliseApiBase,
+  loadValues,
   PRIVACY_URL,
   saveApiBase,
+  saveValues,
+  VALUES_TOPICS,
 } from "../shared/settings.js";
 import { SUPPORT_PATH } from "../shared/text.js";
 
@@ -66,6 +69,18 @@ function safeOrigin(value: string): string {
   } catch {
     return "";
   }
+}
+
+// ── Extra topics: the optional values checks ──────────────────────────────────
+
+async function renderValues(): Promise<void> {
+  const on = await loadValues();
+  for (const topic of VALUES_TOPICS) input(`values-${topic}`).checked = on.includes(topic);
+}
+
+async function saveValuesFromBoxes(): Promise<void> {
+  await saveValues(VALUES_TOPICS.filter((t) => input(`values-${t}`).checked));
+  say("values-status", "Saved. Deep checks use it from now on.", "ok");
 }
 
 // ── Your reports: the contributor key ──────────────────────────────────────────
@@ -178,6 +193,10 @@ async function init(): Promise<void> {
   input("api-base").value = apiBase;
   el("support-link").setAttribute("href", `${apiBase}${SUPPORT_PATH}`);
   void renderContributor();
+  void renderValues();
+  for (const topic of VALUES_TOPICS) {
+    input(`values-${topic}`).addEventListener("change", () => void saveValuesFromBoxes());
+  }
   input("contributor-on").addEventListener(
     "change",
     () => void toggleContributor(input("contributor-on").checked),

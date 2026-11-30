@@ -3,6 +3,14 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
+## Unreleased (held until after the follow-up release)
+
+- **Extra topics** in the settings: Environment, and Human rights & ethics. Off by default, stored only in this
+  browser, and sent with a deep check as plain on/off flags (`values`). The result card then shows each topic's
+  sourced, dated facts ("Your topics") and a line for a topic with none; a fact can raise the risk level one step,
+  never above 2, which the level's explanation says. "Wrong result?" never sends the topics. Needs a backend with
+  the values checks (an older one ignores the flags).
+
 ## 0.14.0
 
 Free checks for shoppers: no pass, no sign-in, no account. Needs unfret.net on backend 0.16.0 (`minBackendVersion`);

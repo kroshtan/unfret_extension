@@ -133,6 +133,16 @@ describe("what a report offers and sends", () => {
       comment: "Paid, never came.",
     });
     expect(await new UnfretApi(api.url).contributor(key)).toMatchObject({ labels: 1 });
+
+    // The Extra topics a check had on are never part of a report.
+    await new UnfretApi(api.url).label(
+      { ...BODY, values: ["environment"] },
+      { ...RESULT, label_token: "label-quick.mac" },
+      { level: 2 },
+    );
+    expect((api.requests.at(-1)?.body as { request: Record<string, unknown> }).request).not.toHaveProperty(
+      "values",
+    );
   });
 
   it("explains refusals in plain words", async () => {

@@ -20,7 +20,7 @@ import {
   type TabState,
 } from "../shared/messages.js";
 import { PowAborted, solve } from "../shared/pow.js";
-import { consentGiven, forgetOldAccount, loadSettings } from "../shared/settings.js";
+import { consentGiven, forgetOldAccount, loadSettings, loadValues } from "../shared/settings.js";
 import { cleanLabel, reportable, reportError } from "../shared/report.js";
 import { createShare, previewShare, shareRequest } from "../shared/share.js";
 import { isAnalysable } from "../shared/sites.js";
@@ -188,6 +188,8 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
   try {
     const { facts, text } = await extractFromTab(tabId);
     const api = new UnfretApi(apiBase);
+    // The optional values topics that are on, sent with a deep check as plain on/off flags.
+    const values = await loadValues();
     const upload = text.slice(0, MAX_UPLOAD_TEXT_CHARS);
     // The address as extract-entry cleaned it; once more here, so nothing about the visitor in it reaches the server.
     const url = checkedUrl(facts.url);
@@ -202,7 +204,11 @@ async function runAnalysis(tabId: number, tier?: "quick"): Promise<void> {
     let retried = false;
     for (;;) {
       // What the result keeps (and a report sends back): the page as analysed, without the proof of work.
-      const body: AnalyzeBody = quick ? { ...page, tier: "quick" } : page;
+      const body: AnalyzeBody = quick
+        ? { ...page, tier: "quick" }
+        : values.length
+          ? { ...page, values }
+          : page;
       try {
         let sent = body;
         if (!quick) {

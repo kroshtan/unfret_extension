@@ -352,7 +352,8 @@ body[data-phase="done"] #analyse:not(:disabled) {
 
 /* Reasons as small cards, the edge in the reason's tone (the site's result cards). */
 .reasons,
-.positives {
+.positives,
+.values-findings {
   display: grid;
   gap: 0.45rem;
   list-style: none;
@@ -361,7 +362,8 @@ body[data-phase="done"] #analyse:not(:disabled) {
 }
 
 .reasons li,
-.positives li {
+.positives li,
+.values-findings li {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--line);
   border-left: 4px solid var(--note);
@@ -381,6 +383,18 @@ body[data-phase="done"] #analyse:not(:disabled) {
 }
 .positives li {
   border-left-color: var(--good);
+}
+/* The optional values topics: a fact that raised the level, a positive one, a note. */
+.values-findings li.values-raises {
+  border-left-color: var(--care);
+}
+.values-findings li.values-positive {
+  border-left-color: var(--good);
+}
+
+.values-findings strong {
+  display: block;
+  font-weight: 600;
 }
 
 .reasons strong,
@@ -416,7 +430,8 @@ body[data-phase="done"] #analyse:not(:disabled) {
 /* ── The result card: the same product elsewhere, sources, the next step, what was checked ─────────────────────── */
 
 .reasons .source,
-.positives .source {
+.positives .source,
+.values-findings .source {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.8rem;

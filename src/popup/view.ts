@@ -8,6 +8,7 @@ import type {
   Risk,
   ShareBand,
   SharePreview,
+  Values,
   VerdictReason,
 } from "../api/client.js";
 import { BAND_SYMBOL, bandOf, LEVEL_SYMBOL, LEVEL_TONE, riskOf } from "../shared/bands.js";
@@ -359,6 +360,41 @@ interface VerdictView {
   modelVersion?: string | undefined;
   /** The overall risk level: when set, the head, the line under it and the reasons are the level's. */
   risk?: Risk | null;
+  /** The optional values topics that were on: their sourced facts. */
+  values?: Values | null;
+}
+
+const VALUES_TOPIC: Record<string, string> = {
+  environment: "Environment",
+  human_rights: "Human rights & ethics",
+};
+
+/**
+ * The optional values topics that were on: each fact with its source and date, worst first, and a line per topic
+ * without any. Nothing when no topic was on.
+ */
+export function valuesNodes(values: Values | null | undefined): Node[] {
+  if (!values?.topics.length) return [];
+  const order = { raises: 0, note: 1, positive: 2 } as const;
+  const findings = [...values.findings].sort((a, b) => order[a.effect] - order[b.effect]);
+  const names = values.topics.map((t) => VALUES_TOPIC[t] ?? t).join(" · ");
+  const section = element("section", "values");
+  section.append(element("h2", undefined, `Your topics: ${names}`));
+  if (findings.length) {
+    section.append(
+      list(
+        "values-findings",
+        findings.map((f) => ({
+          title: f.text,
+          detail: "",
+          cls: `values-${f.effect}`,
+          source: f.date ? `${f.source}, ${f.date}` : f.source,
+        })),
+      ),
+    );
+  }
+  for (const line of values.not_found ?? []) section.append(element("p", "muted small", line));
+  return [section];
 }
 
 /** The verdict head, headline, reasons and positives (in the band's order) and the details disclosure. */
@@ -420,6 +456,7 @@ function verdictNodes(view: VerdictView, apiOrigin: string | undefined): { nodes
   // No concern: what looks good first; otherwise why first.
   const fine = risk ? risk.level === 0 : view.band === "reliable";
   nodes.push(...(fine ? [...positives, ...reasons] : [...reasons, ...positives]));
+  nodes.push(...valuesNodes(view.values));
   if (card.next_step?.text) {
     const step = element("section", "next-step");
     step.append(element("h2", undefined, "What you can do"), element("p", undefined, card.next_step.text));
@@ -525,6 +562,7 @@ export function renderResult(
       confidence: assessment?.confidence,
       modelVersion: assessment?.model_version,
       risk: riskOf(result),
+      values: verdict?.values ?? null,
     },
     apiOrigin,
   );
