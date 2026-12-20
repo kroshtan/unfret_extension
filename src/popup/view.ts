@@ -239,13 +239,13 @@ const BAND_LABEL: Record<Band, string> = {
 };
 
 /**
- * Every verdict below "Looks fine" names at least one reason. The server always sends one (the scorer's small signs by
- * name, or "Scored lower than most pages" when nothing else fired); a result without any (an older server's, sent
+ * Every verdict with a concern names at least one reason. The server always sends one (the scorer's small signs by
+ * name, or "Several small things together" when nothing else fired); a result without any (an older server's, sent
  * without a verdict) gets the catalogue's words here, so "Worth a look" or "Think twice" is never shown on its own.
  */
 const OVERALL_REASON = {
-  title: "Scored lower than most pages",
-  detail: "Nothing on the page stands out by itself, but taken together it scored lower than most.",
+  title: "Several small things together",
+  detail: "Nothing on the page stands out by itself, but taken together it raised a concern.",
   severity: "low",
 } as const;
 
@@ -433,7 +433,9 @@ function verdictNodes(view: VerdictView, apiOrigin: string | undefined): { nodes
     nodes.push(heading, checklistNode(card.checklist));
   }
 
-  if (view.confidence === undefined && view.flags.length === 0) return { nodes };
+  // With a level, the level is the answer: the scorer's signals and confidence (model output, a hint the level weighs)
+  // are not shown, as on the website. Only an older server's result without a level keeps them.
+  if (risk || (view.confidence === undefined && view.flags.length === 0)) return { nodes };
   const details = element("details", "details");
   details.append(element("summary", undefined, "Show details"));
   const signals = view.flags.filter((f) => f.kind !== "context");
