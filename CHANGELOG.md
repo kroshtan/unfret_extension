@@ -3,7 +3,10 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
-## Unreleased
+## 0.15.0 (2026-12-20)
+
+Needs backend 0.17.0 or later (`minBackendVersion`): only it reads the sign-up and cookie-banner page facts and the
+add-ons.
 
 - **Add-ons: Environment, Ethics, Data.** Three switches in the settings, off by default, on top of the consumer
   protection scan (always on). Which are on is kept in this browser only (`storage.local`) and sent with a deep check
