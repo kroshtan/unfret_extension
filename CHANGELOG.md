@@ -29,6 +29,10 @@ backend's changelog, which lists each one published at `/extension`.)
 - **A page the browser won't let Unfret read** (its PDF viewer, an error page) says so, instead of "Couldn't reach
   Unfret". Nothing is sent for it.
 - The share preview shows the risk level, as the shared page does, instead of the older band wording.
+- **The level is the answer.** A result with a risk level no longer has "Show details" with the scorer's signals and
+  its confidence (model output the level only weighs as a hint), as on the website; a result without a level (an
+  older server's) keeps it. The fallback reason for a result without one says "Several small things together"
+  instead of "Scored lower than most pages". No score or band is shown with a level.
 - The pause of free deep checks ends at 00:00 UTC in the popup too: a result shown again after that no longer brings
   it back (the price list says whether it still holds).
 - The README lists Walmart with the marketplaces where the toolbar icon gets its marker, as the code does.

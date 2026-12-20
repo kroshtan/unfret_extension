@@ -150,7 +150,7 @@ describe("result view", () => {
     expect(root.querySelector(".headline")?.textContent).toBe("Several warning signs.");
     // A verdict below "Looks fine" always names a reason, even when the result has none.
     expect([...root.querySelectorAll(".reasons strong")].map((s) => s.textContent)).toEqual([
-      "Scored lower than most pages",
+      "Several small things together",
     ]);
   });
 
@@ -166,7 +166,7 @@ describe("result view", () => {
       });
       expect(root.querySelector(".verdict .label")?.textContent).toBe(label);
       expect([...root.querySelectorAll(".reasons strong")].map((s) => s.textContent)).toEqual([
-        "Scored lower than most pages",
+        "Several small things together",
       ]);
     }
     const fine = rendered({
@@ -686,6 +686,18 @@ describe("the risk level", () => {
       },
     },
   };
+
+  it("shows no score, band or scorer details next to a level", () => {
+    const root = document.createElement("div");
+    const withScorer: AnalysisResult = {
+      ...RISK_RESULT,
+      assessment: { risk_score: 0.78, confidence: 0.9, model_version: "v1-test", flags: [] },
+    };
+    renderResult(root, withScorer);
+    expect(root.querySelector("details.details")).toBeNull();
+    const text = root.textContent;
+    expect(text).not.toMatch(/confidence|\b22\b|Worth a look|The band's headline/u);
+  });
 
   it("shows the level in words, its explanation and every finding behind it, worst first, with sources", () => {
     const root = document.createElement("div");
