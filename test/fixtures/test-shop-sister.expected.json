@@ -87,9 +87,7 @@
  "external_refs": [],
  "hidden_text": [],
  "checkboxes": [],
- "timers": [
-  "<p class=\"hurry-stock\"> Selling fast: only 7 left."
- ],
+ "timers": [],
  "fee_mentions": [],
  "stock_left": 7,
  "vat_ids": [],
