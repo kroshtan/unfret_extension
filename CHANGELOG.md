@@ -8,6 +8,9 @@ backend's changelog, which lists each one published at `/extension`.)
 Needs backend 0.17.0 or later (`minBackendVersion`): only it reads the sign-up and cookie-banner page facts and the
 add-ons.
 
+- **Everyone is asked for consent again** (consent version 3): the consent screen now says a check also sends a
+  description of the shop's own sign-up forms and cookie banner (the kinds of details a form asks for, the boxes the
+  shop ticked in advance, the shop's own wording), never what you type or tick.
 - **Add-ons: Environment, Ethics, Data.** Three switches in the settings, off by default, on top of the consumer
   protection scan (always on). Which are on is kept in this browser only (`storage.local`) and sent with a deep check
   as `addons` (never with a quick check or a report). Under the result, the consumer protection level before them and
