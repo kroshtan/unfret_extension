@@ -6,6 +6,7 @@
  */
 
 import type { PageFacts } from "../shared/facts.js";
+import type { AddOn } from "../shared/settings.js";
 import { readEvents } from "./sse.js";
 
 export class ApiError extends Error {
@@ -196,6 +197,39 @@ export interface Risk {
   confidence?: number | null;
 }
 
+/** One sourced, dated fact of an add-on. */
+export interface AddOnFinding {
+  addon: string;
+  type: string;
+  /** concern (counts toward the add-on's level), positive or note. */
+  effect: "concern" | "positive" | "note";
+  level?: number | null;
+  text: string;
+  source: string;
+  source_url?: string | null;
+  date?: string;
+}
+
+/** One turned-on add-on's answer: its own level 0–4, or null for "Not enough data". */
+export interface AddOnResult {
+  addon: string;
+  name: string;
+  level: number | null;
+  label: string;
+  explanation: string;
+  findings: AddOnFinding[];
+}
+
+/** The turned-on add-ons of a deep check (absent when none was on). */
+export interface AddOns {
+  requested: string[];
+  /** The consumer protection level before the add-ons. */
+  protection: { level: number; label: string };
+  results: AddOnResult[];
+  raised_by?: string[];
+  raised_text?: string;
+}
+
 /** The shopper-facing verdict, as the server wrote it (shown as it comes, whatever its language). */
 export interface Verdict extends ResultCard {
   /** Deprecated: the client renders `risk`. Kept for an older server's result. */
@@ -207,6 +241,8 @@ export interface Verdict extends ResultCard {
   reasons: VerdictReason[];
   positives: VerdictPositive[];
   language?: string;
+  /** The turned-on add-ons (Environment, Ethics, Data): each one's level and facts. */
+  addons?: AddOns | null;
 }
 
 export interface AnalysisResult {
@@ -301,6 +337,8 @@ export interface SharePreview {
     verdict?: ResultCard & {
       /** The risk level in public wording (no `combined` or `source`); absent from an older server's preview. */
       risk?: Risk | null;
+      /** The turned-on add-ons, as the shopper saw them. */
+      addons?: AddOns | null;
       band?: ShareBand;
       label?: string;
       symbol?: string;
@@ -346,6 +384,8 @@ export interface AnalyzeBody {
   flags?: string[];
   /** A free deep check's solved challenge (never part of what a report or a share sends back). */
   proof_of_work?: { challenge: string; solution: string };
+  /** The add-ons turned on (deep checks only; never part of what a report sends back). */
+  addons?: AddOn[];
 }
 
 export type StreamEvent =

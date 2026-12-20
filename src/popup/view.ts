@@ -10,6 +10,7 @@ import type {
   SharePreview,
   VerdictReason,
 } from "../api/client.js";
+import { addonsNode, addonsOf } from "./addons.js";
 import { BAND_SYMBOL, bandOf, LEVEL_SYMBOL, LEVEL_TONE, riskOf, validRisk } from "../shared/bands.js";
 import { QUICK_NOTE } from "../shared/text.js";
 
@@ -536,6 +537,9 @@ export function renderResult(
   } else if (charge) {
     nodes.push(element("p", "charge-note", charge));
   }
+  // The turned-on add-ons, each with its own level, under the consumer protection result.
+  const addons = result.score >= 0 ? addonsOf(verdict) : null;
+  if (addons) nodes.push(addonsNode(addons));
   const hint = onDeepHint ? deepHintOf(result) : null;
   if (hint && onDeepHint) nodes.push(deepHintNode(hint, onDeepHint));
   // Details only with an assessment (an older server's result without one has none to show).
@@ -590,6 +594,7 @@ export function renderSharePreview(root: HTMLElement, preview: SharePreview, api
       `Checked by an Unfret user on ${preview.checked_on_text}; the page may have changed.`,
     ),
     ...nodes,
+    ...[addonsOf(verdict)].flatMap((addons) => (addons ? [addonsNode(addons)] : [])),
     ...(details && assessment ? [details] : []),
   );
 }

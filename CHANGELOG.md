@@ -5,6 +5,12 @@ backend's changelog, which lists each one published at `/extension`.)
 
 ## Unreleased
 
+- **Add-ons: Environment, Ethics, Data.** Three switches in the settings, off by default, on top of the consumer
+  protection scan (always on). Which are on is kept in this browser only (`storage.local`) and sent with a deep check
+  as `addons` (never with a quick check or a report). Under the result, the consumer protection level before them and
+  each turned-on add-on's own level (or "Not enough data") with its dated facts, as on the website; when an add-on
+  raises the overall level, the label says so ("Level 4 · Raised for Ethics"). Needs a backend with add-ons (#425);
+  an older server ignores the option.
 - **A check belongs to the page it was started on.** Leaving the page (a new address in the same tab) or closing the
   tab stops a check that is still running: its proof of work stops using the processor, its stream is cancelled,
   and its result no longer shows on the new page's badge or popup. A check of the new page starts at once instead of

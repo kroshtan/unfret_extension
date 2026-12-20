@@ -20,7 +20,7 @@ import {
   type TabState,
 } from "../shared/messages.js";
 import { PowAborted, solve } from "../shared/pow.js";
-import { consentGiven, forgetOldAccount, loadSettings } from "../shared/settings.js";
+import { consentGiven, forgetOldAccount, loadAddons, loadSettings } from "../shared/settings.js";
 import { cleanLabel, reportable, reportError } from "../shared/report.js";
 import { createShare, previewShare, shareRequest } from "../shared/share.js";
 import { isAnalysable } from "../shared/sites.js";
@@ -242,7 +242,9 @@ async function runAnalysis(tabId: number, signal: AbortSignal, tier?: "quick"): 
             quick = true;
             continue;
           }
-          sent = { ...body, proof_of_work: proof };
+          // The add-ons turned on in settings go with a deep check only, and not into what a report sends back.
+          const addons = await loadAddons();
+          sent = { ...body, proof_of_work: proof, ...(addons.length ? { addons } : {}) };
         }
         let state: Extract<TabState, { status: "analysing" }> = {
           status: "analysing",

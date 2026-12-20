@@ -13,6 +13,7 @@ vi.mock("../src/shared/settings.js", () => ({
   loadSettings: () => Promise.resolve({ apiBase: "https://unfret.test" }),
   consentGiven: () => Promise.resolve(true),
   forgetOldAccount: () => Promise.resolve(),
+  loadAddons: () => Promise.resolve(["ethics"]),
 }));
 vi.mock("../src/background/icon-hint.js", () => ({ registerMarketplaceHint: () => Promise.resolve() }));
 
@@ -159,6 +160,8 @@ describe("background: a check belongs to the page it was started on", () => {
     });
     const shopA = streams[0];
     expect(shopA?.signal).toBeDefined();
+    // The add-ons go with deep checks only: a quick check is sent without them.
+    expect(shopA?.body).not.toHaveProperty("addons");
 
     // Shop B opens in the same tab while A's check runs; B is checked at once.
     fire("onUpdated", tab, { status: "loading" });

@@ -1,6 +1,6 @@
 /**
- * The only things the extension stores: the API base URL and which version of the consent screen was accepted. No
- * account, no pass, no browsing data, no analysis results, no history.
+ * The only things the extension stores: the API base URL, which version of the consent screen was accepted and which
+ * add-ons are on. No account, no pass, no browsing data, no analysis results, no history.
  */
 
 // Set by the build: the dev deployment for "Unfret Dev", production for everything else (and in tests).
@@ -84,4 +84,39 @@ export async function consentGiven(): Promise<boolean> {
 
 export async function giveConsent(): Promise<void> {
   await chrome.storage.local.set({ consent: { version: CONSENT_VERSION } });
+}
+
+/**
+ * The optional add-ons on top of the consumer protection scan (always on): off by default, kept in this browser only
+ * (`storage.local`), sent with a deep check as `addons` (plain on/off flags the server never stores).
+ */
+export const ADDONS = ["environment", "ethics", "data"] as const;
+export type AddOn = (typeof ADDONS)[number];
+export const ADDON_NAME: Record<AddOn, string> = {
+  environment: "Environment",
+  ethics: "Ethics",
+  data: "Data",
+};
+
+/** Only known add-on names, in ADDONS order, each once. */
+export function validAddons(value: unknown): AddOn[] {
+  return Array.isArray(value) ? ADDONS.filter((name) => value.includes(name)) : [];
+}
+
+/** The add-ons turned on in this browser ([] when none, or storage isn't available). */
+export async function loadAddons(): Promise<AddOn[]> {
+  try {
+    const stored = await chrome.storage.local.get<{ addons?: unknown }>("addons");
+    return validAddons(stored.addons);
+  } catch {
+    return [];
+  }
+}
+
+/** Keep `on`; with none on, nothing is kept. */
+export async function saveAddons(on: readonly string[]): Promise<AddOn[]> {
+  const names = validAddons(on);
+  if (names.length) await chrome.storage.local.set({ addons: names });
+  else await chrome.storage.local.remove("addons");
+  return names;
 }

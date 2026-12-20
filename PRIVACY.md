@@ -25,7 +25,10 @@ Then it sends to the Unfret API (`unfret.net`, hosted in the EU):
   page's visible text;
 - on a service company's site or a provider's profile, what the business publishes about itself; on a private
   seller's ad, the ad and what the platform shows about the account, **never the seller's name**;
-- for a deep check, the puzzle's answer.
+- for a deep check, the puzzle's answer;
+- for a deep check, which add-ons (Environment, Ethics, Data) you turned on in the settings: three on/off switches,
+  off unless you turn them on, never stored. With **Data** on, the server also reads the shop's own privacy policy
+  (the shop sees the server, not you). What each one sends where is at <https://unfret.net/privacy>.
 
 Account menus, greetings, forms, checkout, billing and delivery areas, and any address that isn't the business's
 own, are removed in your browser first. The server keeps no copy of the pages you check and nothing that links a
@@ -47,8 +50,8 @@ photos load from Unfret's own server only. No analytics, no trackers, no third p
 
 ## What is kept in your browser
 
-- In `storage.local`: which version of this notice you agreed to, your settings and, only with **Count my reports**
-  on, your contributor key.
+- In `storage.local`: which version of this notice you agreed to, your settings (including which add-ons are on)
+  and, only with **Count my reports** on, your contributor key.
 - In session storage (cleared when you close the browser): the results of the tabs you checked.
 
 Versions before 0.14.0 kept an Unfret pass (with its backup code) or a wallet sign-in, and a note that this browser
