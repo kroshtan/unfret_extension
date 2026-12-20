@@ -48,7 +48,25 @@ run). To ship a version for desktop only, decide it at build time: remove `gecko
 in `scripts/manifest.mjs` and release. The workflow then sets `compatibility: ["firefox"]` (step 5), in case AMO
 carries Android over from an earlier version. There is no switch for it in the workflow.
 
-The listing (texts, images, categories, privacy policy) isn't touched. Review then runs as for a manual upload.
+The listing (texts, images, categories, privacy policy) isn't touched by a release: "Update the store listings"
+does that (below, "The listing text (automated)"). Review then runs as for a manual upload.
+
+## The listing text (automated)
+
+Actions → **Update the store listings** (`.forgejo/workflows/store-listing.yaml`, `scripts/store-listing.mjs`)
+sends the listing text to AMO through API v5, with the same `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`:
+
+1. `PATCH /api/v5/addons/addon/unfret/` with `name`, `summary` and `description` (en-US), `homepage` and
+   `support_email`: the name and description from [listing.en.md](listing.en.md), the summary from
+   [Listing](#listing) below.
+2. `PATCH /api/v5/addons/addon/unfret/eula_policy/` with `privacy_policy` (en-US): the text of
+   https://unfret.net/privacy, fetched at run time, under the line "The current version is at
+   https://unfret.net/privacy." Deploy the backend first when the privacy statement changes.
+
+Fields that already match are left out; nothing to change sends nothing. `dry_run` (on by default) reads the public
+listing and prints what would change, sending nothing. Categories, tags, images and the support website aren't
+touched (change them in the Developer Hub). AMO may put changed listing text through its content review; the
+listing shows the new text at once unless a reviewer rejects it.
 
 ## The first submission (by hand)
 
@@ -67,10 +85,10 @@ The listing (texts, images, categories, privacy policy) isn't touched. Review th
 
 **Add-on URL**: `unfret`
 
-**Summary** (≤ 250 characters; 212):
+**Summary** (≤ 250 characters; 248):
 
 ```
-Check a shop, product page, second-hand ad or service provider's site before you pay. Free, no account: one risk level from 0 to 4, and the reasons why, worst first, with sources. Nothing is read until you click.
+The free consumer protection tool for shoppers. Check a shop, product page, second-hand ad or service before you pay: one risk level from 0 to 4, with the reasons and their sources. Add-ons for environment, ethics and data. No account, no tracking.
 ```
 
 **Description**: the Chrome description in [listing.en.md](listing.en.md), unchanged (AMO accepts plain text with
@@ -78,7 +96,7 @@ blank lines between paragraphs and "•" bullets).
 
 **Categories** (Firefox, up to two): **Shopping**, **Privacy & Security**.
 
-**Tags**: shopping, consumer protection, fake shop, fake discounts, dropshipping, reviews.
+**Tags** (from AMO's own list): privacy, security, shopping.
 
 **This add-on requires payment, non-free services or software**: **untick it** (since 0.14.0 quick and deep checks
 are free for shoppers, with no account; donations buy nothing, and there is nothing to buy).

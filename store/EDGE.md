@@ -102,7 +102,18 @@ every request with the headers `Authorization: ApiKey <EDGE_API_KEY>` and `X-Cli
 4. `GET /v1/products/<EDGE_PRODUCT_ID>/submissions/operations/<operation>` until it isn't `InProgress`. `Succeeded`:
    the version is in certification, and published when it passes, with the listing's current visibility.
 
-The listing (texts, images, privacy answers, markets) isn't touched: change it in Partner Center.
+The listing (texts, images, privacy answers, markets) isn't touched: change it in Partner Center ("Changing the
+listing text" below).
+
+## Changing the listing text
+
+The Edge Add-ons API can't change a listing's text, so after a change to [listing.en.md](listing.en.md):
+
+1. **You**: Partner Center → **Microsoft Edge** → **Overview** → Unfret → **Store listings** → English → **Edit
+   details** → **Description**: replace it with the text under "Description" in `store/listing.en.md` (from "Is it
+   safe to buy this" to "Website: https://unfret.net"); **Search terms**: the seven under [Listing](#listing) →
+   **Save** → **Publish** (certification, up to seven business days). If `store/privacy-practices.md` changed, update
+   the **Privacy** page from it before publishing.
 
 **Repeating a run.** The API has no way to ask which version the store has, so a repeat uploads the package again.
 If the store already has it, the submission ends as `NoModulesUpdated` and the step passes ("nothing new to
@@ -127,17 +138,17 @@ Check a shop, ad or product before you pay. Free, no account: one risk level fro
 
 **Category**: Shopping.
 
-**Search terms** (at most 7 terms of at most 30 characters, 21 words in all; not shown to users; 7 terms, 17
+**Search terms** (at most 7 terms of at most 30 characters, 21 words in all; not shown to users; 7 terms, 18
 words):
 
 ```
 consumer protection
 is this shop safe
-fake shop checker
-fake discount
+check a web shop
+was price discount
 dropshipping
 second-hand ad check
-Fakespot alternative
+shopping safety
 ```
 
 **Images**:

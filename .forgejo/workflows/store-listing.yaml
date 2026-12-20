@@ -1,0 +1,46 @@
+name: Update the store listings
+
+# By hand only: Actions → "Update the store listings" → Run workflow. It sends main's listing text to
+# addons.mozilla.org (scripts/store-listing.mjs; store/AMO.md, "The listing text (automated)"): the name and
+# description from store/listing.en.md, the summary from store/AMO.md, the homepage and support e-mail, and the
+# text of https://unfret.net/privacy as the privacy policy. Only fields that differ are sent. It uploads no version
+# and leaves categories, tags and images alone. The Chrome Web Store's and Edge Add-ons' APIs can't change listing
+# text: paste it in their dashboards (store/SUBMIT.md, store/EDGE.md).
+#
+# `dry_run` (on by default) reads the public listing and prints what would change, sending nothing.
+#
+# Repo secrets: AMO_JWT_ISSUER and AMO_JWT_SECRET (store/SUBMIT.md), on the deploy runner only.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show what would change; send nothing"
+        required: true
+        default: true
+        type: boolean
+
+concurrency:
+  group: store-listing-unfret
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    runs-on: kroshtan-deploy
+    container:
+      image: node:22-bookworm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Update the listing on addons.mozilla.org
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" == true ]]; then
+            node scripts/store-listing.mjs --dry-run
+          else
+            node scripts/store-listing.mjs
+          fi
