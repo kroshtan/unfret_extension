@@ -35,9 +35,65 @@ const HIDDEN_STYLE_RE =
   /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|opacity\s*:\s*0(?![.\d])|(?:left|top|text-indent)\s*:\s*-\d{3,}px/iu;
 export const TIMER_ATTR_RE = /countdown|count-down|timer|hurry|urgency|limited-time|flash-?sale/iu;
 const TIMER_SCRIPT_RE =
-  /countdown|setInterval\s*\(.{0,200}?(?:hours|minutes|seconds)|evergreen[\s_-]?(?:timer|countdown|clock)|deadline\s*=/isu;
+  /countdown|setInterval\s*\(.{0,200}?(?:hours|minutes|seconds)|evergreen[\s_-]?(?:timer|countdown|clock)|deadline\s*=/gisu;
+/**
+ * A Python regular expression with Python's Unicode `\b`, `\w` and `\W` (JavaScript's are ASCII-only, even with the
+ * `u` flag), so the same pattern matches the same text on both sides.
+ */
+function pyRe(source: string, flags = "iu"): RegExp {
+  const word = String.raw`[\p{L}\p{N}_]`;
+  const notWord = String.raw`[^\p{L}\p{N}_]`;
+  const boundary = String.raw`(?:(?<=${word})(?!${word})|(?<!${word})(?=${word}))`;
+  return new RegExp(
+    source.replace(/\\([bwW])/gu, (_, c: string) => (c === "b" ? boundary : c === "w" ? word : notWord)),
+    flags,
+  );
+}
+
+// Only an element named a countdown or timer may be one while its text is still empty (a script fills it in).
+const TIMER_NAME_RE = /countdown|count-down|timer/iu;
+// Timers that count down to a real deadline (delivery cut-off) or aren't countdowns at all (slider autoplay bars).
+const NOT_A_COUNTDOWN_RE =
+  /deliver|shipping|dispatch|cut_?-?off|versand|liefer|bezorg|verzend|livraison|env[ií]o|spedizion|bannertimer|slide|carousel|progress|autoplay/iu;
+// What a countdown shows: a clock ("23:59:59", "00 H 00 M"), unit labels, or a reservation / "ends in" line.
+const TIMER_TEXT_RE = pyRe(
+  String.raw`\d{1,2}\s*:\s*\d{2}|\b\d{1,3}\s*(?:d|h|m|s|t|hrs?|mins?|secs?|std|sek)\b` +
+    String.raw`|\b(?:days|hours|minutes|seconds|tage|stunden|minuten|sekunden|dagen|uren|seconden|jours|heures|hrs|mins|secs)\b` +
+    "|reserved|reserviert|gereserveerd|réservé|saved for|ends in|endet in|läuft ab|eindigt over|expires in",
+);
+// A script countdown runs only with timer code near it, or as a switched-on app config with its shopper-facing line
+// ("Your order is reserved for the next"). Theme translations ("countdown_days":"days") and app settings are neither.
+const TIMER_CODE_RE =
+  /setInterval|setTimeout|requestAnimationFrame|Date\.now\(|new Date\(|getTime\(|localStorage|sessionStorage/iu;
+const TIMER_LINE_RE =
+  /reserved for|reserviert|gereserveerd|réservé|saved for the next|ends in|endet in|läuft ab|eindigt over|offer ends|sale ends/iu;
+// A countdown switched off in its settings: showCountdown = false, "countdown_enabled":0, "countdown":{"is_active":0},
+// display_on: 0, … = null.
+const TIMER_OFF_RE = pyRe(
+  String.raw`(?:show|display|enable|active|visible)\w*count_?down\w*["']?\s*[:=]\s*["']?(?:false|0|null|off|no)\b` +
+    String.raw`|count_?down\w*?(?:enabled?|active|display\w*|show\w*|visible|on)["']?\s*[:=]\s*["']?(?:false|0|null|off|no)\b` +
+    String.raw`|count_?down\w*["']?\s*[:=]\s*\{[^{}]{0,40}?(?:active|enabled?|show|display|visible|open)["']?\s*[:=]\s*` +
+    String.raw`["']?(?:false|0|null|off|no)\b` +
+    String.raw`|_display_on["']?\s*:\s*["']?0\b|count_?downs?\w*\s*=\s*null`,
+);
+// An unfilled clock: nothing but separators (" : : : ").
+const EMPTY_CLOCK_RE = /[\s:.\-|/]+/gu;
+const SCRIPT_CODE_REACH = 1_500;
+const SCRIPT_LINE_REACH = 200;
+const SCRIPT_SWITCH_REACH = 600;
+// Wording for an extra charge on top of the price. Shipping wording ("zzgl. Versand", "shipping calculated at
+// checkout", "inclusief verzendkosten") is the disclosure the law asks for, not a hidden fee: it is left out.
 const FEE_RE =
-  /(?:service fee|handling fee|processing fee|booking fee|convenience fee|admin(?:istration)? fee|shipping (?:is )?calculated at checkout|taxes and shipping calculated|plus shipping|excl\.? shipping|verzendkosten|servicekosten|administratiekosten|bearbeitungsgebühr|servicegebühr|zzgl\.? versand|frais de (?:service|dossier|traitement)|gastos de (?:gestión|envío)|spese di (?:gestione|spedizione))/giu;
+  /(?:service|handling|processing|booking|convenience|admin(?:istration)?) fee|servicekosten|administratiekosten|bearbeitungsgebühr|servicegebühr|frais de (?:service|dossier|traitement)|gastos de gestión|spese di gestione/giu;
+// A fee the sentence rules out or only hedges about ("no service fee", "geen servicekosten", "exclusief eventuele
+// servicekosten", "service fee: free") is no charge.
+const FEE_DENIED_BEFORE_RE = pyRe(
+  String.raw`\b(?:no|without|free of|zero|geen|zonder|keine?n?|ohne|pas de|sans|sin|senza|eventuele|etwaige[nr]?` +
+    String.raw`|eventuelle?n?|any|possible|applicable|ggf\.?)\b[^.]{0,30}$`,
+);
+const FEE_DENIED_AFTER_RE = pyRe(
+  String.raw`^[^.]{0,20}?\b(?:free|gratis|kostenlos|gratuit|entfällt|vervalt|waived)\b|^\W{0,5}(?:[$€£]\s*)?0[.,]00\b`,
+);
 // "Only 3 left in stock" and its German, Dutch and French forms (the backend's facts.extract._STOCK_LEFT_RE).
 const STOCK_LEFT_RE =
   /\b(?:only|just)\s+(\d{1,3})\s+(?:items?\s+|pieces?\s+|units?\s+|pcs\.?\s+)?(?:left|remaining|in stock)\b|\b(\d{1,3})\s+(?:items?\s+|pieces?\s+|units?\s+)?(?:left|remaining) in stock\b|\bnur noch\s+(\d{1,3})\s+(?:stück\s+)?(?:auf lager|verfügbar|vorrätig|übrig)|\bnog (?:maar|slechts)\s+(\d{1,3})\s+(?:stuks?\s+)?(?:op voorraad|beschikbaar|over)\b|\bplus que\s+(\d{1,3})\s+(?:articles?\s+|pièces?\s+)?(?:en stock|disponibles?|restants?)/giu;
@@ -310,16 +366,44 @@ export function timerLabel(tag: Element): string {
 }
 
 function timers(doc: Document, facts: PageFacts): void {
-  const found = timerElements(doc).map(timerLabel);
+  const found = timerElements(doc)
+    .filter((el) => showsCountdown(attrSummary(el), text(el)))
+    .map(timerLabel);
   for (const script of Array.from(doc.querySelectorAll("script:not([src])"))) {
     const body = script.textContent;
-    const m = TIMER_SCRIPT_RE.exec(body);
+    const m = Array.from(body.matchAll(TIMER_SCRIPT_RE)).find((match) =>
+      scriptCountdownRuns(body, match.index, match[0]),
+    );
     if (m) {
       found.push(`script: ${squash(body.slice(Math.max(0, m.index - 60), m.index + m[0].length + 120))}`);
     }
   }
-  for (const src of facts.script_srcs) if (TIMER_ATTR_RE.test(src)) found.push(`script src: ${src}`);
+  // A countdown library loaded on the page (jquery.countdown.js) shows nothing by itself: not listed.
   facts.timers = dedupe(found).slice(0, 50);
+}
+
+/**
+ * Whether an element named like a countdown or urgency widget shows a countdown: a clock, time units, a reservation
+ * or "ends in" line, or named a countdown or timer and empty (a script fills it in). Delivery cut-off timers and
+ * slider autoplay timers are no countdowns.
+ */
+export function showsCountdown(attrs: string, value: string): boolean {
+  if (NOT_A_COUNTDOWN_RE.test(attrs) || NOT_A_COUNTDOWN_RE.test(cut(value, 200))) return false;
+  if (TIMER_TEXT_RE.test(value)) return true;
+  return value.replace(EMPTY_CLOCK_RE, "") === "" && TIMER_NAME_RE.test(attrs);
+}
+
+/**
+ * Whether the countdown a script mentions at `at` runs: not switched off or a delivery cut-off, and with timer code
+ * (or, for an app's settings, the line it shows the shopper) close by. An "evergreen" timer needs no more.
+ */
+export function scriptCountdownRuns(body: string, at: number, word = "countdown"): boolean {
+  const near = body.slice(Math.max(0, at - SCRIPT_LINE_REACH), at + SCRIPT_LINE_REACH);
+  const settings = body.slice(Math.max(0, at - SCRIPT_SWITCH_REACH), at + SCRIPT_LINE_REACH);
+  if (TIMER_OFF_RE.test(settings) || NOT_A_COUNTDOWN_RE.test(near)) return false;
+  if (word.toLowerCase().startsWith("evergreen")) return true;
+  const reach = body.slice(Math.max(0, at - SCRIPT_CODE_REACH), at + SCRIPT_CODE_REACH);
+  return TIMER_CODE_RE.test(reach) || TIMER_LINE_RE.test(near);
 }
 
 /**
@@ -338,6 +422,22 @@ function snippets(re: RegExp, value: string, before: number, after: number): str
   });
 }
 
+/**
+ * Sentences that name an extra charge on top of the price (a service, handling or booking fee). Shipping wording is
+ * not one, nor a fee the sentence rules out or hedges ("no service fee", "exclusief eventuele servicekosten",
+ * "service fee: free").
+ */
+export function feeMentions(value: string): string[] {
+  const all = snippets(FEE_RE, value, 80, 80);
+  return Array.from(value.matchAll(FEE_RE), (m, i) => ({ m, snippet: all[i] ?? "" }))
+    .filter(({ m }) => {
+      const head = value.slice(Math.max(0, m.index - 60), m.index);
+      const end = m.index + m[0].length;
+      return !FEE_DENIED_BEFORE_RE.test(head) && !FEE_DENIED_AFTER_RE.test(value.slice(end, end + 40));
+    })
+    .map(({ snippet }) => snippet);
+}
+
 /** The count the page's first low-stock claim names ("Only 3 left" → 3): 1-999, or null (none, or one of 0). */
 export function stockLeft(text: string): number | null {
   for (const m of text.matchAll(STOCK_LEFT_RE)) {
@@ -349,7 +449,7 @@ export function stockLeft(text: string): number | null {
 
 function textSignals(doc: Document, facts: PageFacts): void {
   const all = text(doc.documentElement);
-  facts.fee_mentions = dedupe(snippets(FEE_RE, all, 80, 80)).slice(0, MAX_SNIPPETS);
+  facts.fee_mentions = dedupe(feeMentions(all)).slice(0, MAX_SNIPPETS);
   facts.stock_left = stockLeft(all);
   facts.vat_ids = dedupe(vatIds(all)).slice(0, 10);
   facts.legal_mentions = dedupe(snippets(LEGAL_RE, all, 60, 100)).slice(0, MAX_SNIPPETS);

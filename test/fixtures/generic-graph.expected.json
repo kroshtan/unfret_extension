@@ -74,9 +74,7 @@
    "checked": true
   }
  ],
- "timers": [
-  "<div class=\"flash-sale-banner\"> Flash sale!"
- ],
+ "timers": [],
  "fee_mentions": [
   "Short Processing fee of £1"
  ],
