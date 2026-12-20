@@ -170,6 +170,20 @@
    "vatID": "NL123456789B01"
   }
  ],
+ "signup_forms": [
+  {
+   "fields": [
+    "phone",
+    "message"
+   ],
+   "required": [],
+   "checkboxes": [],
+   "text": "Telefoon",
+   "links": [],
+   "popup": false
+  }
+ ],
+ "cookie_banner": null,
  "seller_profile": null,
  "listing": null
 }

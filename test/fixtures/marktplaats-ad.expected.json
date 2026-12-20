@@ -73,6 +73,20 @@
  "promises": [],
  "testimonials": [],
  "organization_ld": [],
+ "signup_forms": [
+  {
+   "fields": [
+    "message",
+    "email"
+   ],
+   "required": [],
+   "checkboxes": [],
+   "text": "",
+   "links": [],
+   "popup": false
+  }
+ ],
+ "cookie_banner": null,
  "seller_profile": {
   "seller_type": "",
   "member_since": "2015-01-01",

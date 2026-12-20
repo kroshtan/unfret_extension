@@ -1,0 +1,188 @@
+{
+ "platform": "generic",
+ "url": "https://linen-store.example/products/linen-throw",
+ "title": "Linen throw",
+ "brand": "",
+ "seller": "",
+ "seller_rating": null,
+ "ships_from": "",
+ "price": null,
+ "list_price": null,
+ "currency": "",
+ "date_first_available": null,
+ "rating": null,
+ "rating_count": null,
+ "rating_histogram": {},
+ "reviews": [],
+ "variations": [],
+ "variants": null,
+ "json_ld": [],
+ "script_srcs": [],
+ "meta": {},
+ "markup_names": [
+  "newsletter-modal",
+  "onetrust-banner-sdk",
+  "accept",
+  "account-login",
+  "contact-seller",
+  "popup",
+  "overlay",
+  "small",
+  "promo",
+  "checkout-box",
+  "warranty",
+  "footer-signup",
+  "otFlat"
+ ],
+ "external_refs": [],
+ "hidden_text": [],
+ "checkboxes": [
+  {
+   "label": "Send me offers from our partners",
+   "name": "partners",
+   "checked": true
+  },
+  {
+   "label": "Email Send me offers from our partners SMS updates",
+   "name": "sms",
+   "checked": false
+  },
+  {
+   "label": "Email Send me offers from our partners SMS updates",
+   "name": "hidden-box",
+   "checked": true
+  }
+ ],
+ "timers": [],
+ "fee_mentions": [],
+ "stock_left": null,
+ "vat_ids": [],
+ "legal_mentions": [],
+ "copyright_lines": [],
+ "policy_links": {
+  "terms": "https://linen-store.example/terms",
+  "privacy": "https://linen-store.example/privacy-policy"
+ },
+ "image_urls": [],
+ "product_ids": {},
+ "payment_methods": [],
+ "payment_offered": [],
+ "phones": [],
+ "emails": [],
+ "addresses": [],
+ "founded_claims": [],
+ "business_name": "",
+ "legal_form": "",
+ "kvk_numbers": [],
+ "licences": [],
+ "certifications": [],
+ "cities_served": [],
+ "internal_links": [
+  {
+   "text": "Home",
+   "url": "https://linen-store.example/"
+  },
+  {
+   "text": "terms",
+   "url": "https://linen-store.example/terms"
+  },
+  {
+   "text": "privacy policy",
+   "url": "https://linen-store.example/privacy-policy"
+  },
+  {
+   "text": "unsubscribe",
+   "url": "https://linen-store.example/unsubscribe"
+  },
+  {
+   "text": "Datenschutz",
+   "url": "https://linen-store.example/datenschutz"
+  },
+  {
+   "text": "AGB",
+   "url": "https://linen-store.example/agb"
+  }
+ ],
+ "pricing_terms": [],
+ "promises": [],
+ "testimonials": [],
+ "organization_ld": [],
+ "signup_forms": [
+  {
+   "fields": [
+    "message",
+    "phone"
+   ],
+   "required": [],
+   "checkboxes": [],
+   "text": "Your question Ask",
+   "links": [],
+   "popup": false
+  },
+  {
+   "fields": [
+    "email",
+    "phone",
+    "birthdate"
+   ],
+   "required": [
+    "email"
+   ],
+   "checkboxes": [
+    {
+     "label": "Send me offers from our partners",
+     "name": "partners",
+     "checked": true
+    },
+    {
+     "label": "Email Send me offers from our partners SMS updates",
+     "name": "sms",
+     "checked": false
+    }
+   ],
+   "text": "Get a free gift! Sign up and get a free tote bag with your first order. Email Send me offers from our partners SMS updates By signing up you accept our terms and privacy policy . You can unsubscribe any time.",
+   "links": [
+    "privacy",
+    "terms",
+    "unsubscribe"
+   ],
+   "popup": true
+  },
+  {
+   "fields": [
+    "id",
+    "card",
+    "other"
+   ],
+   "required": [],
+   "checkboxes": [],
+   "text": "",
+   "links": [],
+   "popup": false
+  },
+  {
+   "fields": [
+    "email"
+   ],
+   "required": [
+    "email"
+   ],
+   "checkboxes": [],
+   "text": "Stay in touch Join Datenschutz AGB",
+   "links": [
+    "privacy",
+    "terms"
+   ],
+   "popup": false
+  }
+ ],
+ "cookie_banner": {
+  "text": "We use cookies to improve your experience and for advertising. Accept all cookies Settings",
+  "buttons": [
+   "Accept all cookies",
+   "Settings"
+  ]
+ },
+ "seller_profile": null,
+ "listing": null
+}

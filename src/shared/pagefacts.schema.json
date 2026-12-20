@@ -24,6 +24,29 @@
    "title": "Checkbox",
    "type": "object"
   },
+  "CookieBanner": {
+   "description": "The page's visible cookie banner: its text and the choices it offers.",
+   "properties": {
+    "text": {
+     "default": "",
+     "maxLength": 300,
+     "title": "Text",
+     "type": "string"
+    },
+    "buttons": {
+     "description": "Its buttons and links, as labelled.",
+     "items": {
+      "maxLength": 60,
+      "type": "string"
+     },
+     "maxItems": 10,
+     "title": "Buttons",
+     "type": "array"
+    }
+   },
+   "title": "CookieBanner",
+   "type": "object"
+  },
   "Email": {
    "description": "An e-mail address the business publishes.",
    "properties": {
@@ -35,7 +58,7 @@
     },
     "kind": {
      "default": "other",
-     "description": "own_domain (same domain as the page), webmail (Gmail, Hotmail, \u2026) or other.",
+     "description": "own_domain (same domain as the page), webmail (Gmail, Hotmail, …) or other.",
      "enum": [
       "own_domain",
       "webmail",
@@ -346,7 +369,7 @@
      "title": "Rating Count"
     },
     "badges": {
-     "description": "Verified ID, Top seller, \u2026",
+     "description": "Verified ID, Top seller, …",
      "items": {
       "type": "string"
      },
@@ -419,6 +442,91 @@
    "title": "SellerProfile",
    "type": "object"
   },
+  "SignupForm": {
+   "description": "A visible form on the page that asks for contact, card or ID details: what it asks and what it says.\n\nNever what the visitor typed: fields are told by kind only, and the text is the visible text the shop wrote\naround the form (headings, small print, button labels), without any field's value. Forms in checkout, billing,\ndelivery, account and login areas are left out.",
+   "properties": {
+    "fields": {
+     "description": "Kinds asked for, in order.",
+     "items": {
+      "enum": [
+       "email",
+       "phone",
+       "name",
+       "birthdate",
+       "address",
+       "card",
+       "id",
+       "password",
+       "message",
+       "other"
+      ],
+      "type": "string"
+     },
+     "maxItems": 20,
+     "title": "Fields",
+     "type": "array"
+    },
+    "required": {
+     "description": "Kinds the form marks as required.",
+     "items": {
+      "enum": [
+       "email",
+       "phone",
+       "name",
+       "birthdate",
+       "address",
+       "card",
+       "id",
+       "password",
+       "message",
+       "other"
+      ],
+      "type": "string"
+     },
+     "maxItems": 20,
+     "title": "Required",
+     "type": "array"
+    },
+    "checkboxes": {
+     "description": "Its visible checkboxes, as the page ticks them.",
+     "items": {
+      "$ref": "#/$defs/Checkbox"
+     },
+     "maxItems": 10,
+     "title": "Checkboxes",
+     "type": "array"
+    },
+    "text": {
+     "default": "",
+     "description": "The visible text of the form and what frames it.",
+     "maxLength": 600,
+     "title": "Text",
+     "type": "string"
+    },
+    "links": {
+     "description": "Links in or next to the form.",
+     "items": {
+      "enum": [
+       "privacy",
+       "terms",
+       "unsubscribe"
+      ],
+      "type": "string"
+     },
+     "maxItems": 3,
+     "title": "Links",
+     "type": "array"
+    },
+    "popup": {
+     "default": false,
+     "description": "The form is in a pop-up or modal window.",
+     "title": "Popup",
+     "type": "boolean"
+    }
+   },
+   "title": "SignupForm",
+   "type": "object"
+  },
   "Testimonial": {
    "description": "A testimonial a service company publishes on its own site: its own content, read as it is shown.\n\nThe name is only what the site prints next to it (\"Jan, Utrecht\"); used during the check only.",
    "properties": {
@@ -477,7 +585,7 @@
     },
     "kind": {
      "default": "other",
-     "description": "What it varies, from its name (size, colour, \u2026).",
+     "description": "What it varies, from its name (size, colour, …).",
      "enum": [
       "size",
       "colour",
@@ -781,7 +889,7 @@
    "additionalProperties": {
     "type": "number"
    },
-   "description": "Share of ratings (0\u20131) per star count 1\u20135.",
+   "description": "Share of ratings (0–1) per star count 1–5.",
    "title": "Rating Histogram",
    "type": "object"
   },
@@ -922,7 +1030,7 @@
    "type": "array"
   },
   "copyright_lines": {
-   "description": "Copyright lines ('\u00a9 2026 Acme Outdoor LLC. All rights reserved.'): the keyword and what follows.",
+   "description": "Copyright lines ('© 2026 Acme Outdoor LLC. All rights reserved.'): the keyword and what follows.",
    "items": {
     "type": "string"
    },
@@ -955,7 +1063,7 @@
    "type": "object"
   },
   "payment_methods": {
-   "description": "Payment methods the page mentions where the shopper can see it (paypal, ideal, crypto, \u2026).",
+   "description": "Payment methods the page mentions where the shopper can see it (paypal, ideal, crypto, …).",
    "items": {
     "type": "string"
    },
@@ -1015,7 +1123,7 @@
   },
   "legal_form": {
    "default": "",
-   "description": "BV, VOF, LLC, Inc, GmbH, \u2026 as stated.",
+   "description": "BV, VOF, LLC, Inc, GmbH, … as stated.",
    "maxLength": 20,
    "title": "Legal Form",
    "type": "string"
@@ -1098,6 +1206,25 @@
    "maxItems": 10,
    "title": "Organization Ld",
    "type": "array"
+  },
+  "signup_forms": {
+   "items": {
+    "$ref": "#/$defs/SignupForm"
+   },
+   "maxItems": 10,
+   "title": "Signup Forms",
+   "type": "array"
+  },
+  "cookie_banner": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/CookieBanner"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
   },
   "seller_profile": {
    "anyOf": [

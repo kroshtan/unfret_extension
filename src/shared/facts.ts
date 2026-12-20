@@ -220,8 +220,34 @@ export interface PageFacts {
   promises: string[];
   testimonials: Testimonial[];
   organization_ld: Record<string, unknown>[];
+  /** What the page asks of the visitor (extract/signup.ts): its sign-up forms and its cookie banner. */
+  signup_forms: SignupForm[];
+  cookie_banner: CookieBanner | null;
   seller_profile: SellerProfile | null;
   listing: ListingDetails | null;
+}
+
+/** What a sign-up form field asks for, from its markup and label (never its value). */
+export type FieldKind =
+  "email" | "phone" | "name" | "birthdate" | "address" | "card" | "id" | "password" | "message" | "other";
+
+/**
+ * A visible form that asks for contact, card or ID details: the kinds it asks for, its checkboxes as the page ticks
+ * them, the visible text the shop wrote around it, its privacy/terms/unsubscribe links, and whether it pops up.
+ */
+export interface SignupForm {
+  fields: FieldKind[];
+  required: FieldKind[];
+  checkboxes: Checkbox[];
+  text: string;
+  links: ("privacy" | "terms" | "unsubscribe")[];
+  popup: boolean;
+}
+
+/** The page's visible cookie banner: its text and the choices it offers. */
+export interface CookieBanner {
+  text: string;
+  buttons: string[];
 }
 
 export function emptyFacts(url = ""): PageFacts {
@@ -276,6 +302,8 @@ export function emptyFacts(url = ""): PageFacts {
     promises: [],
     testimonials: [],
     organization_ld: [],
+    signup_forms: [],
+    cookie_banner: null,
     seller_profile: null,
     listing: null,
   };
