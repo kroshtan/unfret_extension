@@ -5,6 +5,12 @@ backend's changelog, which lists each one published at `/extension`.)
 
 ## Unreleased
 
+- **Timers and fees as the backend reads them now** (backend #428): an element named like a countdown counts only
+  when it shows one (a clock, time units, an "ends in" or reservation line) or is an empty countdown a script fills;
+  delivery cut-off and slider timers don't. A countdown in a script counts only with timer code or its shopper-facing
+  line nearby, and not when its settings switch it off; a countdown library alone is no timer. Fee mentions are
+  service, handling, booking and similar fees only (not shipping wording), and not when the sentence rules the fee out
+  ("no service fee", "service fee: free"). Parity fixtures regenerated with the backend's main, plus one new one.
 - **Sign-up forms and the cookie banner in the page facts** (`signup_forms`, `cookie_banner`), a port of the
   backend's `facts/signup.py` (#425) for the Data add-on: the kinds of details a shop's own sign-up form asks for
   (never a value), its checkboxes as the shop ticked them, its links and the text around it; the cookie banner's text

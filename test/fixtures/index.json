@@ -79,5 +79,6 @@
   "payment-icons": "https://babyshop.example/products/baby-jacket",
   "payment-structured": "https://babyshop.example/products/baby-jacket",
   "signup-forms": "https://linen-store.example/products/linen-throw",
-  "signup-checkout": "https://linen-store.example/checkout/123"
+  "signup-checkout": "https://linen-store.example/checkout/123",
+  "timers-fees": "https://lamp-store.example/products/brass-desk-lamp"
 }
