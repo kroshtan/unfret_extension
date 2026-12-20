@@ -111,8 +111,7 @@
  "hidden_text": [],
  "checkboxes": [],
  "timers": [
-  "<div id=\"deal-timer\" class=\"a-section countdown-timer\"> Deal ends in 02:14:09",
-  "script src: https://www.amazon.com/js/countdown-deal.js"
+  "<div id=\"deal-timer\" class=\"a-section countdown-timer\"> Deal ends in 02:14:09"
  ],
  "fee_mentions": [],
  "stock_left": null,

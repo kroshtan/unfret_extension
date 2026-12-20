@@ -72,12 +72,9 @@
  ],
  "timers": [
   "<div class=\"countdown-timer\"> Offer ends in 00:09:59",
-  "script: var deadline = new Date(); localStorage.setItem('timer', deadline);",
-  "script src: https://apps.hurrify.example/countdown-timer.js"
+  "script: var deadline = new Date(); localStorage.setItem('timer', deadline);"
  ],
- "fee_mentions": [
-  "95) Subscribe to our newsletter Taxes and shipping calculated at checkout"
- ],
+ "fee_mentions": [],
  "stock_left": null,
  "vat_ids": [
   "NL123456789B01"

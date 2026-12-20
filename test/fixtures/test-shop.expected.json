@@ -288,12 +288,10 @@
  "timers": [
   "<p class=\"countdown-timer\"> Sale ends in 00:15:00",
   "<span class=\"countdown-clock\"> 00:15:00",
-  "<p class=\"hurry-stock\"> Hurry! Only 3 left in stock.",
   "script: {\"widget\": \"countdown\", \"mode\": \"evergreen_timer\", \"minutes\": 15, \"restart\": \"every_page_load\", \"label\": \"Sale ends in\"}"
  ],
  "fee_mentions": [
-  "95 handling fee applies to every order",
-  "Thank you so much!! Shipping policy Refund policy Contact us Taxes and shipping calculated at checkout"
+  "95 handling fee applies to every order"
  ],
  "stock_left": 3,
  "vat_ids": [],
