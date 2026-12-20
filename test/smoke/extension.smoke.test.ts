@@ -195,7 +195,7 @@ describe("the shipped extension (no host permissions)", () => {
         passPending: true,
         sessionExpired: true,
         passEnded: true,
-        consent: { version: 2 },
+        consent: { version: 3 },
       });
       await chrome.storage.sync.set({ freeChecksUsed: true });
     });
@@ -245,7 +245,7 @@ describe("with the access a click grants (activeTab)", () => {
     await popup.click("#consent-agree");
     await popup.waitForSelector("#consent", { state: "hidden" });
     const stored = await granted.worker.evaluate(() => chrome.storage.local.get("consent"));
-    expect(stored.consent).toEqual({ version: 2 });
+    expect(stored.consent).toEqual({ version: 3 });
     await popup.close();
   });
 
@@ -564,7 +564,7 @@ describe("in a Dutch browser", () => {
 
   it("stays in English and asks for English", async () => {
     await dutch.worker.evaluate(
-      (base) => chrome.storage.local.set({ apiBase: base, consent: { version: 2 } }),
+      (base) => chrome.storage.local.set({ apiBase: base, consent: { version: 3 } }),
       api.url,
     );
     const tabId = await amazonTab(dutch);
@@ -626,7 +626,7 @@ describe("on a phone, 360×740 (Firefox for Android shows the popup as a full-wi
   }
 
   it("renders the popup without sideways scrolling or small targets", async () => {
-    await phone.worker.evaluate(() => chrome.storage.local.set({ consent: { version: 2 } }));
+    await phone.worker.evaluate(() => chrome.storage.local.set({ consent: { version: 3 } }));
     expect(await fit("popup/popup.html")).toEqual({ width: 360, overflow: false, small: [] });
   });
 

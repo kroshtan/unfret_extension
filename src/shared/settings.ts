@@ -72,8 +72,9 @@ export async function forgetOldAccount(): Promise<void> {
 
 /**
  * Bump when what the consent screen says changes materially: everyone is asked again. 2 (0.11.0): marketplace ads and service providers.
+ * 3 (0.15.0): the shop's own sign-up forms and cookie banner.
  */
-export const CONSENT_VERSION = 2;
+export const CONSENT_VERSION = 3;
 export const PRIVACY_URL = `${DEFAULT_API_BASE}/privacy`;
 
 /** Whether the current consent screen was accepted. */
