@@ -10,6 +10,8 @@ current tab (a shop, a product page, a second-hand ad or a service provider's si
 they pay, and shows one risk level from 0 to 4 and the reasons behind it, in plain words: whether the order may not
 arrive or may not be safe, may not work as described, may cost more than it's worth, or comes with pressure and
 tricks.
+Optional add-ons (Environment, Ethics, Data; off until the user turns them on in the settings) look at the same page
+further on a deep check and give their own risk level; they are part of the same check, not a separate function.
 
 ## Permission justifications
 
@@ -26,7 +28,7 @@ delivery areas and the user's own addresses removed. Of the shop's own sign-up f
 what they ask for (the kinds of details asked, the checkboxes as the shop ticked them, the shop's own text), never what
 the user typed or ticked. Nothing is injected anywhere else.
 
-**storage**: Stores the user's consent, their settings and, only if they turn on "Count my reports" in the settings,
+**storage**: Stores the user's consent, their settings (among them which add-ons are on) and, only if they turn on "Count my reports" in the settings,
 a random contributor key made in the browser (sent only with their "Wrong result?" reports, never with a check). In
 session storage (memory, cleared when the browser closes): the result of the last check per tab, with the request it
 was made from (for "Wrong result?"), and that result's shared link and delete code if the user shared it. No account,
@@ -46,7 +48,8 @@ it reads a page only through activeTab, on the user's click.
 What the extension collects (tick these):
 
 - **Website content**: the product facts and cleaned visible text of a page, only when the user clicks "Check this
-  page" or "Quick check", sent to the Unfret API to produce the result. If the user reports a result as wrong (on
+  page" or "Quick check", sent to the Unfret API to produce the result, with which add-ons are on (three on/off
+  switches, not stored). If the user reports a result as wrong (on
   their click, after choosing what is wrong), that page's facts and text go back with the report; the report keeps the
   page, with personal details removed, and never who sent it.
 - **Web history**: the address of the page the user chose to check, sent with that check without its fragment,

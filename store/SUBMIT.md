@@ -73,7 +73,20 @@ is one workflow run:
      A store whose secrets aren't set is skipped with a notice; an API error fails that step (the other stores still
      run) with the store's own message. Locally: `make store-package && node scripts/store-publish.mjs --dry-run`.
 
-Listing texts, images and privacy answers are not sent by the workflow: change them in the dashboard.
+Listing texts, images and privacy answers are not sent by the workflow: change them in the dashboard
+("Changing the listing text" below). On addons.mozilla.org the listing text has its own workflow (store/AMO.md, "The
+listing text (automated)").
+
+## Changing the listing text
+
+The Chrome Web Store API can't change a listing's text, so after a change to `store/listing.en.md`:
+
+1. **You**: https://chrome.google.com/webstore/devconsole → Unfret → **Store listing** → **Description**: replace it
+   with the text under "Description" in `store/listing.en.md` (from "Is it safe to buy this" to "Website:
+   https://unfret.net") → **Save draft** → **Submit for review**. The summary comes from the manifest and changes only
+   with a release.
+2. **You**: if `store/privacy-practices.md` changed, **Privacy practices**: update the single purpose and the
+   justifications from it, then **Save draft** (submitted with step 1).
 
 ## The store credentials (once)
 

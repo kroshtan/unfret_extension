@@ -205,6 +205,10 @@ newest commit's run checks and publishes it.
   stores (all, chrome, firefox, edge, none) and a dry run (the default) that only shows the requests. A store
   without its secrets is skipped, and the step passes (CI checks this on every pull request). See
   [store/SUBMIT.md](store/SUBMIT.md), [store/AMO.md](store/AMO.md) and [store/EDGE.md](store/EDGE.md).
+- **Listing text ⇒ by hand only.** Actions → "Update the store listings" (`store-listing.yaml`, manual, dry run by
+  default) sends `store/listing.en.md`'s text and the privacy statement to addons.mozilla.org
+  (`scripts/store-listing.mjs`). The Chrome Web Store and Edge Add-ons take listing text only in their dashboards
+  (store/SUBMIT.md and store/EDGE.md, "Changing the listing text").
 - **Backend first.** `minBackendVersion` in `package.json` is the oldest backend release that accepts this
   extension's page data (newer extensions send fields and platform values older backends refuse with 422). The store
   workflow refuses to submit while https://unfret.net/v1/health reports an older `version`. Raise it whenever the

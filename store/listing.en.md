@@ -8,6 +8,9 @@ Unfret
 
 Check a shop, ad or product before you pay. Free, no account: one risk level from 0 to 4, and the reasons why.
 
+The Chrome Web Store and Edge Add-ons take this from the manifest's `description` (`package.json`); it changes only with a
+release.
+
 ## Category
 
 Shopping
@@ -16,9 +19,9 @@ Shopping
 
 English
 
-## Description (3,835 characters; the Chrome Web Store allows 16,000, Edge Add-ons 250 to 10,000)
+## Description (5,668 characters; the Chrome Web Store allows 16,000, Edge Add-ons 250 to 10,000)
 
-Is it safe to buy this, here, at this price? Unfret checks the shop, product page, second-hand ad or service provider's site you're on, before you pay. It answers with one risk level from 0 to 4 and the reasons behind it, worst first, with sources. Free, with no account.
+Is it safe to buy this, here, at this price? Unfret is the free consumer protection tool for shoppers. It checks the shop, product page, second-hand ad or service provider's site you're on, before you pay, and answers with one risk level from 0 to 4 and the reasons behind it, worst first, each with its source. Free, with no account.
 
 One risk level, and why
 • 0: No concerns found
@@ -26,32 +29,44 @@ One risk level, and why
 • 2: May cost more than it's worth
 • 3: May not work as described
 • 4: May not arrive, or may not be safe
-Under the level: every finding behind it, worst first, and where it was found (the page itself, the domain registry, the brand's own website). Unfret never calls a shop a scam. It shows what it found, and you decide. When a page looks fine, Unfret says so, and shows what looked good.
+Under the level: every finding behind it, worst first, and where it was found (the page itself, the domain registry, the brand's own website). On a deep check, an AI level judge reads the page and every finding, and sets the level by Unfret's own written definitions. Unfret describes what a page shows and never calls a shop names: the decision is yours. When a page looks fine, Unfret says so, and shows what looked good.
 
-What a check asks
-• Will it arrive? A brand-new web shop, missing company details, no return policy.
-• Are you protected? Paying by card (with a chargeback if it goes wrong), a real return address and a platform's buyer protection lower the level. Bank transfer, crypto and gift cards raise it.
-• Are you being pushed? Countdowns that restart when you reload the page, paid extras ticked for you in advance, costs that only appear at checkout.
-• Is it worth the price? "Was" prices nobody ever paid, the same product sold elsewhere for much less, generic goods under a new name.
-• Does it work as described? Claims that the page's own specs contradict.
-• Is it good quality? Reviews that look bought, copied or written about another product.
+The questions to ask before you pay
+• Will it arrive? Who is really selling, how long the shop has been around, and whether its address and company details hold up.
+• How do I pay safely? Whether you can get your money back. A way to pay you can't undo (bank transfer, crypto, gift cards) raises the level by one. A card or a platform's buyer protection goes into the advice, never into the level: a safe way to pay doesn't make a page safer.
+• Am I being pushed? Countdowns that start again when you reload, paid extras ticked for you in advance, discounts on a price nobody paid.
+• Is it worth the price? Generic goods under a made-up brand, the same photo on other shops for less, costs that show up only at checkout, installments that add up to more than the price.
+• Does it work? Claims that contradict each other or the photos, and specs that can't be true.
+• Is it any good? Reviews copied from elsewhere or written about another product. Quality is the hardest to tell from a page, so Unfret says what it saw and leaves the call to you.
 
 Some of what it finds
-• Fake shops and fake discounts
-• Dropshipping: generic factory goods sold as something special, the same product photo on other shops, long hidden delivery times
-• Sellers on Amazon, eBay and other marketplaces who aren't the brand, or who ask far less than other shops
-• Made-up brand names and claims that don't add up
+• "Was" prices nobody ever paid, and the same steep cut on every item
+• Dropshipping: factory goods sold as something special, weeks of delivery in the small print, returns sent abroad
+• Sellers on a marketplace who aren't the brand, or who ask far less than other shops
+• "A family business since 1998" on a web address registered a few weeks ago
+• Copies of another shop: a brand's name with one letter changed, photos loaded from another shop's catalog
 • Second-hand ads with a copied photo, or the same ad posted many times
 
+Add-ons: care about more than the deal?
+The consumer protection check is always on. Three add-ons look further, on deep checks. They're off until you turn them on in the settings, and your choice stays on your device.
+• Environment: green claims and what backs them, materials, the EU's energy and repair labels, and how far it ships.
+• Ethics: the company behind the offer, by its legal name, against the US forced-labor (UFLPA) and sanctions (OFAC) lists.
+• Data: what sign-up forms and the cookie banner ask of you, whose code the page loads, and what the shop's privacy policy says about passing your data on.
+Each add-on gets its own level from 0 to 4, or "Not enough data". The overall level is the worst of the ones you turned on, and the consumer protection level always shows underneath. An add-on never lowers a level.
+
 Where it works
-Web shops, product pages on marketplaces such as Amazon, eBay and Walmart, ads on second-hand marketplaces, and the websites of tradespeople and other local services.
+Web shops of any size, product pages on marketplaces, ads on second-hand marketplaces, and the websites of tradespeople and other local services.
 
 How accurate is it? The numbers, tested on real pages: https://unfret.net/accuracy
 
 Free for shoppers
-• No account, no sign-in, no e-mail.
+• No account, no sign-in, no email.
 • Quick checks always work. A quick check reads the page itself, by Unfret's rules.
-• A deep check also looks the seller, the shop and the product up elsewhere. Deep checks run on a daily free budget, funded by the developer and by donations. When the day's budget is used up, deep checks are back the next day. Support Unfret: https://unfret.net/support
+• A deep check also looks the seller, the shop and the product up elsewhere, and has a language model read the page. Deep checks are paid for by donations, shared out a day at a time: once a day's share is used up, deep checks pause until 00:00 UTC. Support Unfret: https://unfret.net/support
+• Unfret never earns from shops: no affiliate links to shops, no paid placements.
+
+Where the AI runs
+The language models run at GreenPT, a European provider, in its EU data centers, reached through the gateway of the Inference Cooperative, a member-governed cooperative. GreenPT doesn't store what is sent.
 
 Wrong result?
 Tell Unfret which risk level is right and which reasons are wrong or missing. Your report keeps the page it's about, with personal details removed, so a person can review it. It never keeps who sent it. If you like, turn on "Count my reports" to see how many of your reports agreed with the final answer, and pick a nickname for the leaderboard.
