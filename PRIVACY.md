@@ -31,7 +31,10 @@ Then it sends to the Unfret API (`unfret.net`, hosted in the EU):
   (the shop sees the server, not you). What each one sends where is at <https://unfret.net/privacy>.
 
 Account menus, greetings, forms, checkout, billing and delivery areas, and any address that isn't the business's
-own, are removed in your browser first. The server keeps no copy of the pages you check and nothing that links a
+own, are removed in your browser first. Of the shop's own sign-up forms (a newsletter, a "free gift" or discount
+pop-up, outside checkout, account and login areas) and its cookie banner, only what they ask for is sent: the kinds of
+details each form asks for, its checkboxes as the shop ticked them, its privacy, terms and unsubscribe links and the
+visible text the shop wrote around it, and the cookie banner's text and buttons. **Never what you typed or ticked.** The server keeps no copy of the pages you check and nothing that links a
 check to you. What it keeps about pages (anonymous price, review, photo and shop fingerprints) is described at
 <https://unfret.net/privacy>.
 

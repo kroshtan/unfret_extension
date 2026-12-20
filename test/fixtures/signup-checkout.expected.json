@@ -1,0 +1,70 @@
+{
+ "platform": "generic",
+ "url": "https://linen-store.example/checkout/123",
+ "title": "Checkout",
+ "brand": "",
+ "seller": "",
+ "seller_rating": null,
+ "ships_from": "",
+ "price": null,
+ "list_price": null,
+ "currency": "",
+ "date_first_available": null,
+ "rating": null,
+ "rating_count": null,
+ "rating_histogram": {},
+ "reviews": [],
+ "variations": [],
+ "variants": null,
+ "json_ld": [],
+ "script_srcs": [],
+ "meta": {},
+ "markup_names": [
+  "cookie-notice",
+  "consent",
+  "cookie-bar"
+ ],
+ "external_refs": [],
+ "hidden_text": [],
+ "checkboxes": [],
+ "timers": [],
+ "fee_mentions": [],
+ "stock_left": null,
+ "vat_ids": [],
+ "legal_mentions": [],
+ "copyright_lines": [],
+ "policy_links": {},
+ "image_urls": [],
+ "product_ids": {},
+ "payment_methods": [],
+ "payment_offered": [],
+ "phones": [],
+ "emails": [],
+ "addresses": [],
+ "founded_claims": [],
+ "business_name": "",
+ "legal_form": "",
+ "kvk_numbers": [],
+ "licences": [],
+ "certifications": [],
+ "cities_served": [],
+ "internal_links": [
+  {
+   "text": "Okay",
+   "url": "https://linen-store.example/cookies"
+  }
+ ],
+ "pricing_terms": [],
+ "promises": [],
+ "testimonials": [],
+ "organization_ld": [],
+ "signup_forms": [],
+ "cookie_banner": {
+  "text": "This site uses cookies. Okay",
+  "buttons": [
+   "Okay"
+  ]
+ },
+ "seller_profile": null,
+ "listing": null
+}

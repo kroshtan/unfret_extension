@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Linen throw</title></head>
+<body>
+<header><nav><a href="/">Home</a></nav>
+  <form class="account-login" action="/login"><input type="email" name="email"><input type="password" name="pw"></form>
+</header>
+<main>
+  <h1>Linen throw</h1>
+  <p>A soft linen throw in three colors.</p>
+  <form class="contact-seller"><label for="q">Your question</label><textarea id="q"></textarea>
+    <input type="tel" name="phone" placeholder="Phone (optional)"><button>Ask</button></form>
+</main>
+<div id="newsletter-modal" class="popup overlay" role="dialog" aria-modal="true">
+  <h2>Get a free gift!</h2>
+  <p>Sign up and get a free tote bag with your first order.</p>
+  <form>
+    <label for="nl-email">Email</label><input id="nl-email" type="email" required>
+    <input name="mobile" placeholder="Mobile number">
+    <input type="date" name="birthday" autocomplete="bday">
+    <label><input type="checkbox" name="partners" checked> Send me offers from our partners</label>
+    <input type="CHECKBOX" name="sms"><span>SMS updates</span>
+    <input type="checkbox" name="hidden-box" style="display:none" checked>
+    <input type="hidden" name="token" value="abc">
+    <input type="submit" value="Claim my gift">
+  </form>
+  <p class="small">By signing up you accept our <a href="/terms">terms</a> and <a href="/privacy-policy">privacy policy</a>. You can <a href="/unsubscribe">unsubscribe</a> any time.</p>
+</div>
+<div class="promo" hidden><form><input type="email" name="email"></form></div>
+<section class="checkout-box"><form><input type="text" name="cardnumber"></form></section>
+<section class="warranty">
+  <form><input name="id_number" placeholder="ID number for warranty"><input name="card-number" placeholder="Card number"><select name="national_id"><option>x</option></select></form>
+</section>
+<footer>
+  <p>Stay in touch</p>
+  <form class="footer-signup"><input type="email" placeholder="Your e-mail" aria-required="true"><button>Join</button></form>
+  <a href="/datenschutz">Datenschutz</a> <a href="/agb">AGB</a>
+</footer>
+<div id="onetrust-banner-sdk" class="otFlat">
+  <p>We use cookies to improve your experience and for advertising.</p>
+  <button id="accept">Accept all cookies</button>
+  <a href="#" role="button">Settings</a>
+  <input type="button" value="Accept all cookies">
+  <button style="display:none">Reject</button>
+</div>
+</body>
+</html>

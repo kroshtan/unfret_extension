@@ -58,7 +58,7 @@ Tell Unfret which risk level is right and which reasons are wrong or missing. Yo
 
 Private by design
 • Nothing is read or sent until you click "Check this page".
-• Only the product facts and the cleaned visible text of that one page are sent. Account menus, your addresses, forms and anything you typed are removed in your browser first. The page address goes without tracking parameters, sessions or anything after the #.
+• Only the product facts and the cleaned visible text of that one page are sent. Account menus, your addresses, forms and anything you typed are removed in your browser first (of a shop's own sign-up forms, only what they ask for). The page address goes without tracking parameters, sessions or anything after the #.
 • No check is tied to you: no account, no device ID. The pages you check aren't stored and are never linked to you or to your IP address.
 • No tracking, no ads, no affiliate links to shops, no browsing history.
 

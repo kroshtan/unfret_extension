@@ -22,6 +22,7 @@ import * as walmart from "./walmart.js";
 import * as widgets from "./widgets.js";
 import { extractVariants } from "./variants.js";
 import { extractBusiness, organizations } from "./business.js";
+import { extractSignup } from "./signup.js";
 import { extractServiceProfile, SERVICE_PLATFORMS } from "./services.js";
 import { extractTestimonials } from "./testimonials.js";
 import { extractMarkup } from "./markup.js";
@@ -189,6 +190,7 @@ export function extractFacts(doc: Document, html: string, url = ""): PageFacts {
     facts.json_ld = withoutSeller(facts.json_ld);
   }
   extractBusiness(doc, url, facts);
+  extractSignup(doc, url, facts); // what the page asks of the visitor: sign-up forms, the cookie banner
   if (!PRIVATE_SELLER_PLATFORMS.has(facts.platform)) {
     const orgs = organizations(doc);
     // A provider's profile: the platform's reviews, without names.
