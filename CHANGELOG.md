@@ -5,6 +5,12 @@ backend's changelog, which lists each one published at `/extension`.)
 
 ## Unreleased
 
+- **Add-ons: Environment, Ethics, Data.** Three switches in the settings, off by default, on top of the consumer
+  protection scan (always on). Which are on is kept in this browser only (`storage.local`) and sent with a deep check
+  as `addons` (never with a quick check or a report). Under the result, the consumer protection level before them and
+  each turned-on add-on's own level (or "Not enough data") with its dated facts, as on the website; when an add-on
+  raises the overall level, the label says so ("Level 4 · Raised for Ethics"). Needs a backend with add-ons (#425);
+  an older server ignores the option.
 - **Timers and fees as the backend reads them now** (backend #428): an element named like a countdown counts only
   when it shows one (a clock, time units, an "ends in" or reservation line) or is an empty countdown a script fills;
   delivery cut-off and slider timers don't. A countdown in a script counts only with timer code or its shopper-facing

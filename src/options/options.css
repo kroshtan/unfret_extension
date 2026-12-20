@@ -73,3 +73,8 @@ main {
   cursor: pointer;
   font-weight: 600;
 }
+
+/* An add-on's one-line explanation, under its switch. */
+.addon-help {
+  margin: 0 0 0.4rem 1.9rem;
+}

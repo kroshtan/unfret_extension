@@ -838,3 +838,54 @@ body[data-phase="done"] #analyse:not(:disabled) {
   -webkit-mask: var(--i-info) center / contain no-repeat;
   mask: var(--i-info) center / contain no-repeat;
 }
+
+/* The turned-on add-ons (Environment, Ethics, Data) under the result: each one's own level, then its facts. */
+.addons h2 {
+  margin-top: 1rem;
+}
+.addon-levels,
+.addon-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.addon-levels li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.addon-level {
+  display: inline-block;
+  min-width: 1.4rem;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.addon-facts li {
+  padding: 0.3rem 0.5rem;
+  border-left: 3px solid var(--line-strong);
+}
+.addon-facts li.concern {
+  border-left-color: var(--care);
+}
+.addon-facts .source {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.addon summary {
+  min-height: var(--target);
+  cursor: pointer;
+}
+.addon-detail {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.addon-facts li.positive {
+  border-left-color: var(--good);
+}

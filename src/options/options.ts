@@ -1,15 +1,21 @@
-/** Options: "Your reports" (the optional contributor key and leaderboard) and, in Unfret Dev only, the API base URL. */
+/**
+ * Options: the add-ons (Environment, Ethics, Data), "Your reports" (the optional contributor key and leaderboard)
+ * and, in Unfret Dev only, the API base URL.
+ */
 
 import { ApiError, type Contributor, UnfretApi } from "../api/client.js";
 import { contributorKey, dropContributorKey, ensureContributorKey } from "../shared/contributor.js";
 import {
   DEFAULT_API_BASE,
+  ADDON_NAME,
   forgetOldAccount,
+  loadAddons,
   isDevBase,
   loadSettings,
   LOCAL_SERVER_ALLOWED,
   normaliseApiBase,
   PRIVACY_URL,
+  saveAddons,
   saveApiBase,
 } from "../shared/settings.js";
 import { SUPPORT_PATH } from "../shared/text.js";
@@ -166,6 +172,32 @@ async function renderLeaderboard(): Promise<void> {
   }
 }
 
+/** The add-on switches: set from storage, every change kept at once. */
+async function renderAddons(apiBase: string): Promise<void> {
+  el("addons-link").setAttribute("href", `${apiBase}/about#addons`);
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('input[name="addon"]')];
+  const on = await loadAddons();
+  for (const box of boxes) {
+    box.checked = (on as string[]).includes(box.value);
+    box.addEventListener("change", () => {
+      void saveAddons(boxes.filter((b) => b.checked).map((b) => b.value)).then(
+        (saved) => {
+          say(
+            "addons-status",
+            saved.length
+              ? `Saved. On: ${saved.map((name) => ADDON_NAME[name]).join(", ")}.`
+              : "Saved. All add-ons are off.",
+            "ok",
+          );
+        },
+        () => {
+          say("addons-status", "Couldn't save the add-ons.", "error");
+        },
+      );
+    });
+  }
+}
+
 async function init(): Promise<void> {
   void forgetOldAccount();
   el("privacy-link").setAttribute("href", PRIVACY_URL);
@@ -177,6 +209,7 @@ async function init(): Promise<void> {
   const { apiBase } = await loadSettings();
   input("api-base").value = apiBase;
   el("support-link").setAttribute("href", `${apiBase}${SUPPORT_PATH}`);
+  void renderAddons(apiBase);
   void renderContributor();
   input("contributor-on").addEventListener(
     "change",
