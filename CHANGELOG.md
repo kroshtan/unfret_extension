@@ -5,6 +5,11 @@ backend's changelog, which lists each one published at `/extension`.)
 
 ## Unreleased
 
+- **Sign-up forms and the cookie banner in the page facts** (`signup_forms`, `cookie_banner`), a port of the
+  backend's `facts/signup.py` (#425) for the Data add-on: the kinds of details a shop's own sign-up form asks for
+  (never a value), its checkboxes as the shop ticked them, its links and the text around it; the cookie banner's text
+  and buttons. Forms in checkout, account and login areas, on such pages, or hidden are left out. Parity fixtures
+  regenerated with the backend's main, plus two new ones.
 - **A check belongs to the page it was started on.** Leaving the page (a new address in the same tab) or closing the
   tab stops a check that is still running: its proof of work stops using the processor, its stream is cancelled,
   and its result no longer shows on the new page's badge or popup. A check of the new page starts at once instead of

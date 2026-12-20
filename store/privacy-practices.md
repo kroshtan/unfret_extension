@@ -22,7 +22,9 @@ It collects the product facts (title, brand, seller, price, ratings, review text
 the shop or service provider publishes about itself, on a second-hand ad the ad's text, the item details and what the
 platform shows about the seller's account (never the seller's name), the names in the page's code that identify its apps (class names, ids and data
 attribute names, without their values) and the other sites it refers to, and the visible text, with account menus, forms and typed input, checkout and
-delivery areas and the user's own addresses removed. Nothing is injected anywhere else.
+delivery areas and the user's own addresses removed. Of the shop's own sign-up forms and cookie banner it collects only
+what they ask for (the kinds of details asked, the checkboxes as the shop ticked them, the shop's own text), never what
+the user typed or ticked. Nothing is injected anywhere else.
 
 **storage**: Stores the user's consent, their settings and, only if they turn on "Count my reports" in the settings,
 a random contributor key made in the browser (sent only with their "Wrong result?" reports, never with a check). In
