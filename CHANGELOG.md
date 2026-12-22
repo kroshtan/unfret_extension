@@ -10,6 +10,10 @@ backend's changelog, which lists each one published at `/extension`.)
   Firefox (the 16 px one drawn on the pixel grid), Unfret Dev's grey icons, the logo in the popup and the settings,
   Edge's 300×300 logo and the promo tiles (`make icons` from `brand/*.svg`). It ships with the next regular release;
   nothing is published by this change.
+- **Store screenshots without "fake shops".** The captions no longer call shops fake ("For web shops, marketplaces and
+  ads"; "Not only shops that may not deliver"), the frames are in the stone and ink of the new look, and the
+  screenshot script stages consent version 3 (it was stuck on the consent screen). Re-rendered with `make screenshots`;
+  they go to the stores with the next regular listing update.
 
 ## 0.15.0 (2026-12-20)
 
