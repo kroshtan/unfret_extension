@@ -3,6 +3,14 @@
 Releases of the Unfret browser extension. (Earlier releases are described in their commit messages and in the
 backend's changelog, which lists each one published at `/extension`.)
 
+## Unreleased
+
+- **The receipt mark.** Unfret's icon is now a receipt with one line highlighted (ink, paper and highlighter yellow),
+  replacing the smiling check on green: the toolbar and store icons at 16, 32, 48 and 128 px for Chrome, Edge and
+  Firefox (the 16 px one drawn on the pixel grid), Unfret Dev's grey icons, the logo in the popup and the settings,
+  Edge's 300×300 logo and the promo tiles (`make icons` from `brand/*.svg`). It ships with the next regular release;
+  nothing is published by this change.
+
 ## 0.15.0 (2026-12-20)
 
 Needs backend 0.17.0 or later (`minBackendVersion`): only it reads the sign-up and cookie-banner page facts and the
