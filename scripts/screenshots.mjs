@@ -54,14 +54,14 @@ const SHOTS = [
   {
     file: "1-risk-level.png",
     title: "How risky is this page? Know before you pay.",
-    line: "One risk level from 0 to 4, with every finding behind it and where it comes from. Fake shops, fake deals and fake reviews.",
+    line: "One risk level from 0 to 4, with every finding behind it and where it comes from. For web shops, marketplaces and ads.",
     note: TEST_SHOP_NOTE,
     popup: { result: testShop, height: 600 },
     page: TEST_SHOP,
   },
   {
     file: "2-levels.png",
-    title: "Not only fake shops",
+    title: "Not only shops that may not deliver",
     line: "Claims the specs contradict, generic goods at a brand price: Unfret says what the risk is, and why.",
     note: MADE_UP_NOTE,
     popups: [
@@ -96,17 +96,17 @@ const SHOTS = [
 
 const theme = dark
   ? {
-      bg: "linear-gradient(135deg,#0f1f1b,#132b25)",
-      ink: "#e6f2ee",
-      soft: "#a9cfc4",
-      note: "#7fa79c",
-      card: "#1b2421",
+      bg: "#161615",
+      ink: "#ededE8",
+      soft: "#cfcfc8",
+      note: "#a9a9a1",
+      card: "#222220",
     }
   : {
-      bg: "linear-gradient(135deg,#f3faf7,#dff1ea)",
-      ink: "#123b32",
-      soft: "#1f5f50",
-      note: "#4f7d72",
+      bg: "#e4e4e0",
+      ink: "#1c1c1a",
+      soft: "#3a3a36",
+      note: "#53534d",
       card: "#fff",
     };
 
@@ -216,7 +216,7 @@ try {
   });
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
   const id = new URL(worker.url()).host;
-  await worker.evaluate(async () => chrome.storage.local.set({ consent: { version: 2 } })); // CONSENT_VERSION
+  await worker.evaluate(async () => chrome.storage.local.set({ consent: { version: 3 } })); // CONSENT_VERSION (src/shared/settings.ts)
   const shop = await context.newPage();
   await shop.setViewportSize({ width: 1180, height: 1000 });
   await shop.goto(TEST_SHOP, { waitUntil: "load" });
