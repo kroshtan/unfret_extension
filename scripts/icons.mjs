@@ -14,7 +14,8 @@ const dataUrl = (text) => `data:image/svg+xml;base64,${Buffer.from(text).toStrin
 const MARK = dataUrl(svg("unfret.svg"));
 const SMALL = dataUrl(svg("unfret-small.svg"));
 
-// Icon sizes: 16 px uses the simplified mark (the eyes vanish at that size). The 128 px icon keeps 16 px of
+// Icon sizes: 16 px uses the mark drawn on the 16 px grid (unfret-small.svg: two teeth, so it stays a receipt). The
+// mark is paper with an ink outline, so it reads on light and dark toolbars. The 128 px icon keeps 16 px of
 // transparent padding around 96 px of artwork, as the Chrome Web Store asks.
 const ICONS = [
   { size: 16, src: SMALL, pad: 0 },
@@ -27,11 +28,11 @@ const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'DejaVu
 
 function promo(width, height, { mark, title, line, sub }) {
   return `<body style="margin:0;width:${width}px;height:${height}px;display:flex;align-items:center;justify-content:center;
-    gap:${Math.round(height * 0.09)}px;background:linear-gradient(135deg,#f3faf7,#dff1ea);font-family:${FONT};color:#123b32">
+    gap:${Math.round(height * 0.09)}px;background:#e4e4e0;font-family:${FONT};color:#1c1c1a">
     <img src="${MARK}" width="${mark}" height="${mark}">
     <div><div style="font-size:${title}px;font-weight:700;letter-spacing:-0.02em;line-height:1">Unfret</div>
-    <div style="font-size:${line}px;margin-top:${Math.round(line * 0.5)}px;color:#1f5f50">Check before you pay.</div>
-    ${sub ? `<div style="font-size:${sub}px;margin-top:${Math.round(sub * 0.6)}px;color:#3d6e62;max-width:${Math.round(width * 0.5)}px">Shops, ads and products: one risk level from 0 to 4, and the reasons why. Free, no account.</div>` : ""}
+    <div style="font-size:${line}px;margin-top:${Math.round(line * 0.5)}px;color:#1c1c1a">Check before you pay.</div>
+    ${sub ? `<div style="font-size:${sub}px;margin-top:${Math.round(sub * 0.6)}px;color:#53534d;max-width:${Math.round(width * 0.5)}px">Shops, ads and products: one risk level from 0 to 4, and the reasons why. Free, no account.</div>` : ""}
     </div></body>`;
 }
 
