@@ -5,6 +5,8 @@ backend's changelog, which lists each one published at `/extension`.)
 
 ## Unreleased
 
+- **AGPL-3.0.** The extension's code is under the AGPL-3.0 instead of MIT, like the backend; releases before this
+  change stay under MIT. The store listing says so (AMO's license field has to be changed in its dashboard).
 - **The receipt mark.** Unfret's icon is now a receipt with one line highlighted (ink, paper and highlighter yellow),
   replacing the smiling check on green: the toolbar and store icons at 16, 32, 48 and 128 px for Chrome, Edge and
   Firefox (the 16 px one drawn on the pixel grid), Unfret Dev's grey icons, the logo in the popup and the settings,

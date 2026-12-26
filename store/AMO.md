@@ -103,7 +103,7 @@ are free for shoppers, with no account; donations buy nothing, and there is noth
 
 **Support email**: the public contact address. **Support website**: https://unfret.net
 
-**License**: MIT License.
+**License**: GNU Affero General Public License v3.0.
 
 **Privacy policy**: AMO wants the text itself, not a link. Paste the plain text of https://unfret.net/privacy (open
 the page, select all, copy), keeping the link at the top: "The current version is at https://unfret.net/privacy."
