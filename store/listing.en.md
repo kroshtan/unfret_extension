@@ -79,7 +79,7 @@ Private by design
 
 Share a result: turn a check into a link to send to someone. Unfret shows you exactly what the public page will say before anything is shared. The page never says who checked. It stays up for 90 days, and you get a code to delete it sooner.
 
-The code is open source (MIT).
+The code is open source (AGPL-3.0).
 
 Privacy statement: https://unfret.net/privacy
 Website: https://unfret.net

@@ -229,5 +229,5 @@ retrained on extension-sourced facts.
 
 ## License
 
-MIT. The Figtree typeface in `src/shared/fonts/` is under the SIL Open Font License 1.1
+AGPL-3.0, see [LICENSE](LICENSE). Releases before this change stay under MIT. The Figtree typeface in `src/shared/fonts/` is under the SIL Open Font License 1.1
 ([OFL-Figtree.txt](src/shared/fonts/OFL-Figtree.txt)). See [PRIVACY.md](PRIVACY.md) for what is sent and stored.
